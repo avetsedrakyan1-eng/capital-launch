@@ -8,6 +8,9 @@ Type the capital of each state before the 20-second timer runs out. Every correc
 
 ## Features
 
+- **Three modes:** Classic (10 states), Endless (keep going until you lose 3 lives, passing the Moon and Mars), and Reverse (see the capital, type the state).
+- **Weak-spot learning:** states you miss come back more often, and the menu tracks how many of the 50 you've mastered.
+- **Time Boost:** every 5 correct in a row earns a power-up that adds 10 seconds.
 - **Autocorrect:** misspell a capital and the right spelling pops up. Press Enter to fix it, then Enter again to answer.
 - **Points:** +100 per correct answer, up to +100 for speed, up to +125 for streaks. A hint halves the answer points; a wrong answer costs 25.
 - **Badges:** Perfect Mission, No Hints Needed, On Fire, and Speed Demon bonuses at the end of each round.

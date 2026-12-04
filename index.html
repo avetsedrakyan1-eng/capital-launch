@@ -22,8 +22,8 @@ html,body{height:100%;margin:0;background:#03040a;color:var(--ink);font-family:s
 /* headings and buttons */
 h1{font-size:clamp(38px,9vw,68px);margin:auto 0 6px;text-align:center;letter-spacing:3px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 4px 18px rgba(167,139,250,.35))}
 h1.ovt{margin:18px 0 6px;font-size:clamp(30px,7vw,46px)}
-.sub{text-align:center;color:#c3c9ea;margin:0 0 20px;line-height:1.5;text-shadow:0 2px 8px #000}
-.btns{display:flex;flex-direction:column;gap:10px;align-items:stretch;margin-top:14px}
+.sub{text-align:center;color:#c3c9ea;margin:0 0 16px;line-height:1.5;text-shadow:0 2px 8px #000}
+.btns{display:flex;flex-direction:column;gap:10px;align-items:stretch;margin-top:12px}
 .btn{font:inherit;font-weight:800;border:0;border-radius:14px;padding:15px 22px;background:linear-gradient(180deg,#8b5cf6,#5b3fd1);color:#fff;cursor:pointer;box-shadow:0 6px 0 #33217f,0 10px 26px rgba(139,92,246,.4);transition:transform .08s,box-shadow .08s,filter .15s;font-size:18px}
 .btn:hover{filter:brightness(1.1)}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #33217f}
@@ -34,13 +34,19 @@ h1.ovt{margin:18px 0 6px;font-size:clamp(30px,7vw,46px)}
 .hint{text-align:center;color:var(--muted);font-size:13px;text-shadow:0 2px 8px #000;line-height:1.6}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(8px)}
 
-/* rank card */
+/* rank card and modes */
 .rankTop,.rankBottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .rankTop b{font-size:18px}
 .rankTop span{color:var(--gold);font-weight:800}
 .rankBottom small{color:var(--muted);font-size:12px}
+.mastery{margin-top:8px;font-size:13px;color:#c3c9ea}
+.mastery b{color:var(--cyan)}
 .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 8px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));border-radius:6px;transition:width 1.2s ease-out;box-shadow:0 0 12px rgba(167,139,250,.6)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.mode{font:inherit;font-weight:800;font-size:15px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;line-height:1.25;backdrop-filter:blur(8px);transition:border-color .2s,background .2s}
+.mode small{display:block;color:var(--muted);font-weight:600;font-size:11px;margin-top:2px}
+.mode.on{border-color:var(--cyan);box-shadow:0 0 14px rgba(110,231,255,.3);background:rgba(110,231,255,.12)}
 
 /* HUD */
 .hud{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -82,12 +88,13 @@ h1.ovt{margin:18px 0 6px;font-size:clamp(30px,7vw,46px)}
 #typed.wrong{border-color:var(--bad);background:rgba(150,40,40,.85);animation:shake .4s}
 #submitBtn{font:inherit;font-weight:900;font-size:17px;padding:0 20px;border:0;border-radius:14px;background:linear-gradient(180deg,#8b5cf6,#5b3fd1);color:#fff;cursor:pointer;box-shadow:0 5px 0 #33217f}
 #submitBtn:active{transform:translateY(3px);box-shadow:0 2px 0 #33217f}
-.actions{display:flex;gap:10px}
-.actions button{flex:1;font:inherit;font-weight:800;font-size:15px;padding:11px 14px;border:0;border-radius:12px;cursor:pointer;white-space:nowrap}
+.actions{display:flex;gap:8px}
+.actions button{flex:1;font:inherit;font-weight:800;font-size:14px;padding:11px 8px;border:0;border-radius:12px;cursor:pointer;white-space:nowrap}
 #hintBtn{background:linear-gradient(180deg,#ffd27f,#d9a237);color:#2a1d00;box-shadow:0 4px 0 #7d5814}
+#boostBtn{background:linear-gradient(180deg,#22d3ee,#0e8fb0);color:#fff;box-shadow:0 4px 0 #075a70}
 #skipBtn{background:#141833;color:#dfe3ff;box-shadow:0 4px 0 #080a1a}
 .actions button:active{transform:translateY(3px);box-shadow:none}
-button:disabled{opacity:.5;cursor:default}
+button:disabled{opacity:.45;cursor:default}
 .hintline{min-height:24px;text-align:center;font-size:20px;font-weight:800;letter-spacing:3px;color:var(--gold);text-shadow:0 2px 8px #000}
 
 /* results */
@@ -123,7 +130,7 @@ button:disabled{opacity:.5;cursor:default}
 #cd{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:6;pointer-events:none;font-size:clamp(64px,20vw,160px);font-weight:900;text-shadow:0 0 30px var(--violet),0 0 6px #000}
 #cd.on{display:flex}
 #cd span{animation:cdpop .9s ease-out both}
-.combo{position:fixed;left:50%;top:40%;font-size:clamp(26px,7.5vw,48px);font-weight:900;color:var(--gold);z-index:5;pointer-events:none;text-shadow:0 0 16px #ff8a3d,0 2px 0 #000;white-space:nowrap;animation:combo 1.5s ease-out forwards;opacity:0}
+.combo{position:fixed;left:50%;top:40%;font-size:clamp(24px,7vw,46px);font-weight:900;color:var(--gold);z-index:5;pointer-events:none;text-shadow:0 0 16px #ff8a3d,0 2px 0 #000;white-space:nowrap;animation:combo 1.5s ease-out forwards;opacity:0}
 .float{position:fixed;font-weight:900;font-size:30px;pointer-events:none;z-index:5;text-shadow:0 0 12px #000;animation:rise 1s ease-out forwards}
 
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
@@ -151,11 +158,17 @@ button:disabled{opacity:.5;cursor:default}
   <!-- MENU -->
   <section class="screen on" id="menu">
     <h1>CAPITAL LAUNCH</h1>
-    <p class="sub">Type the capital of each state.<br>Every right answer blasts your rocket toward the Moon. 🌙</p>
+    <p class="sub">Learn all 50 state capitals.<br>Every right answer blasts your rocket higher. 🌙</p>
     <div class="panel">
       <div class="rankTop"><b id="mRank">🧑‍🚀 Cadet</b><span id="mDust">✨ 0</span></div>
       <div class="bar"><i id="mBar"></i></div>
       <div class="rankBottom"><small id="mNext"></small><small id="mXp"></small></div>
+      <div class="mastery">🎯 Mastered <b id="mMastered">0</b>/50 states</div>
+    </div>
+    <div class="modes" id="modes">
+      <button class="mode" data-mode="classic">🚀 Classic<small>10 states</small></button>
+      <button class="mode" data-mode="endless">♾️ Endless<small>3 lives</small></button>
+      <button class="mode" data-mode="reverse">🔄 Reverse<small>capital → state</small></button>
     </div>
     <div class="btns">
       <button class="btn" id="startBtn">🚀 Launch</button>
@@ -166,8 +179,8 @@ button:disabled{opacity:.5;cursor:default}
     <div class="hint" style="margin-top:auto">
       <b>Points:</b> Correct +100 · Speed up to +100 · Streak up to +125<br>
       Hint halves the answer points · Wrong −25 · Skip 0<br>
-      End-of-mission badges give big bonuses.<br>
-      Points become <b>XP</b> to rank up and <b>✨ stardust</b> to unlock rockets.
+      Every 5 in a row earns a ⏱ Time Boost (+10 seconds).<br>
+      States you miss come back more often until you master them.
     </div>
   </section>
 
@@ -188,10 +201,11 @@ button:disabled{opacity:.5;cursor:default}
     <div class="hud2">
       <div class="stat" style="text-align:center"><small>Streak</small><b id="streak">0</b></div>
       <div class="stat" style="text-align:center"><small>Question</small><b id="qnum">1/10</b></div>
+      <div class="stat" style="text-align:center" id="livesStat" hidden><small>Lives</small><b id="lives">❤️❤️❤️</b></div>
     </div>
 
     <div class="card">
-      <div class="q">What is the capital of</div>
+      <div class="q" id="qLabel">What is the capital of</div>
       <div class="state" id="state"></div>
       <div class="talk">
         <span class="mascot" id="mascot">🧑‍🚀</span>
@@ -210,6 +224,7 @@ button:disabled{opacity:.5;cursor:default}
       </div>
       <div class="actions">
         <button id="hintBtn">💡 Hint</button>
+        <button id="boostBtn">⏱ +10s ×0</button>
         <button id="skipBtn">Skip ⏭</button>
       </div>
       <div class="hintline" id="hintLine"></div>
@@ -266,27 +281,29 @@ const DATA = [
 ["Wisconsin","Madison"],["Wyoming","Cheyenne"]
 ];
 const CAPS = DATA.map(d => d[1]);
-const TIME = 20, ROUND = 10, MOON_KM = 384400;
-let NQ = ROUND;
+const STATES = DATA.map(d => d[0]);
+const TIME = 20, ROUND = 10, MOON_KM = 384400, KM_PER = 38440;
+const MILESTONES = ["🌙 PASSED THE MOON!", "🔴 MARS REACHED!", "🪐 JUPITER!", "💫 SATURN!", "🌌 DEEP SPACE!"];
 
 /* ---------- rockets you can unlock ---------- */
 const SKINS = {
-  classic: { name: "Classic", cost: 0,   body: ["#cfd8e6","#ffffff","#8f9cb4"], nose: "#e74c3c", fins: "#c0392b", win: "#2d6fd6" },
-  gold:    { name: "Golden",  cost: 60,  body: ["#b8860b","#ffe27a","#8a6410"], nose: "#fff3c4", fins: "#7a4f00", win: "#1d2b4f", glow: "#ffd27f" },
-  neon:    { name: "Neon",    cost: 120, body: ["#141a3a","#2c3570","#10142e"], nose: "#ff4fd8", fins: "#6ee7ff", win: "#6ee7ff", glow: "#6ee7ff" },
-  stealth: { name: "Stealth", cost: 180, body: ["#23262e","#4a4f5c","#16181e"], nose: "#ff3b3b", fins: "#0e1014", win: "#ff3b3b", glow: "#ff3b3b" },
-  galaxy:  { name: "Galaxy",  cost: 300, body: ["#4c1fc2","#c79bff","#2e1287"], nose: "#ffd27f", fins: "#f472b6", win: "#ffffff", glow: "#c79bff" }
+  classic: { name: "Classic", cost: 0,   body: ["#9aa6bd","#ffffff","#7d8aa3"], nose: "#e5484d", fins: "#c4363b", accent: "#e5484d", win: "#3b82f6" },
+  gold:    { name: "Golden",  cost: 60,  body: ["#a8760a","#ffe58a","#7a5608"], nose: "#fff6d5", fins: "#7a4f00", accent: "#7a4f00", win: "#1d2b4f", glow: "#ffd27f" },
+  neon:    { name: "Neon",    cost: 120, body: ["#141a3a","#36418a","#10142e"], nose: "#ff4fd8", fins: "#6ee7ff", accent: "#ff4fd8", win: "#6ee7ff", glow: "#6ee7ff" },
+  stealth: { name: "Stealth", cost: 180, body: ["#1c1f26","#4a4f5c","#121419"], nose: "#2a2d35", fins: "#0e1014", accent: "#ff3b3b", win: "#ff3b3b", glow: "#ff3b3b" },
+  galaxy:  { name: "Galaxy",  cost: 300, body: ["#3d17a8","#c79bff","#26107a"], nose: "#ffd27f", fins: "#f472b6", accent: "#ffd27f", win: "#ffffff", glow: "#c79bff" }
 };
 
-/* ---------- saved profile (XP, stardust, rockets) ---------- */
+/* ---------- saved profile ---------- */
 const PKEY = "capital-launch-profile-v2";
-function defProfile(){ return { xp: 0, dust: 0, best: 0, skin: "classic", owned: ["classic"], games: 0, lastMissed: [] }; }
+function defProfile(){ return { xp: 0, dust: 0, best: 0, skin: "classic", owned: ["classic"], games: 0, lastMissed: [], mode: "classic", stats: {} }; }
 function loadProfile(){
   try { const p = JSON.parse(localStorage.getItem(PKEY)); return Object.assign(defProfile(), p || {}); }
   catch(e){ return defProfile(); }
 }
 function saveProfile(){ try { localStorage.setItem(PKEY, JSON.stringify(profile)); } catch(e){} }
 let profile = loadProfile();
+if(!profile.stats) profile.stats = {};
 
 const RANKS = [["Cadet",0],["Pilot",1000],["Navigator",3000],["Commander",6000],["Captain",10000],["Admiral",16000],["Space Legend",25000]];
 const RANK_ICONS = ["🧑‍🚀","✈️","🧭","🎖️","👨‍✈️","⭐","🌌"];
@@ -298,13 +315,24 @@ function rankInfo(xp){
            need: next ? next[1] - xp : 0, pct: next ? (xp - cur[1]) / (next[1] - cur[1]) : 1 };
 }
 
+/* ---------- weak spots: missed states get picked more often ---------- */
+function statOf(state){ return profile.stats[state] || { c: 0, m: 0 }; }
+function record(state, ok){
+  const s = profile.stats[state] || (profile.stats[state] = { c: 0, m: 0 });
+  if(ok) s.c++; else s.m++;
+  saveProfile();
+}
+function weightOf(state){ const s = statOf(state); return Math.max(0.4, 1 + s.m * 2 - s.c * 0.4); }
+function weightedOrder(list){
+  return list.map(it => [Math.pow(Math.random(), 1 / weightOf(it[0])), it]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+}
+function masteredCount(){ return STATES.filter(st => { const s = statOf(st); return s.c >= 2 && s.c > s.m; }).length; }
+
 /* ---------- text helpers ---------- */
 function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 function hexRGB(c){ const n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 function mix(a, b, t){ const A = hexRGB(a), B = hexRGB(b); return "rgb(" + A.map((v, i) => Math.round(v + (B[i] - v) * t)).join(",") + ")"; }
-function normalize(s){
-  return s.toLowerCase().replace(/[.']/g, "").trim().replace(/\bst\b/g, "saint").replace(/\s+/g, " ");
-}
+function normalize(s){ return s.toLowerCase().replace(/[.']/g, "").trim().replace(/\bst\b/g, "saint").replace(/\s+/g, " "); }
 function squash(s){ return normalize(s).replace(/ /g, ""); }
 function editDistance(s, t){
   const m = s.length, n = t.length;
@@ -318,37 +346,34 @@ function editDistance(s, t){
   }
   return prev[n];
 }
-/* still forgiving: small typos count as correct */
 function isCorrect(typed, answer){
   const a = squash(typed), b = squash(answer);
   if(a === "") return false;
   return editDistance(a, b) <= Math.max(1, Math.floor(b.length / 4));
 }
-/* autocorrect: finds the real capitals closest to what you typed (searches all 50, so it never gives away the answer) */
-function getSuggestions(typed){
+/* autocorrect: closest real names from the whole list, so it never gives away the answer */
+function getSuggestions(typed, pool){
   const n = squash(typed);
   if(n.length < 2) return [];
   const scored = [];
-  for(const c of CAPS){
+  for(const c of pool){
     const cn = squash(c);
-    if(cn === n) return [];                       // already spelled right
+    if(cn === n) return [];
     let s = null;
-    if(cn.startsWith(n)) s = (cn.length - n.length) * 0.01;   // finishing a word
+    if(cn.startsWith(n)) s = (cn.length - n.length) * 0.01;
     if(s === null && n.length >= 3){
       const dp = editDistance(n, cn.slice(0, n.length));
-      if(dp <= Math.max(1, Math.floor(n.length / 4))) s = 1 + dp;  // typo while typing
+      if(dp <= Math.max(1, Math.floor(n.length / 4))) s = 1 + dp;
     }
     const df = editDistance(n, cn);
-    if(df <= Math.max(1, Math.floor(cn.length / 3))){            // misspelled whole word
-      const v = 2 + df; s = s === null ? v : Math.min(s, v);
-    }
+    if(df <= Math.max(1, Math.floor(cn.length / 3))){ const v = 2 + df; s = s === null ? v : Math.min(s, v); }
     if(s !== null) scored.push([s, c]);
   }
   scored.sort((a, b) => a[0] - b[0]);
   return scored.slice(0, 3).map(x => x[1]);
 }
 
-/* ---------- sound (synthesized, no files) ---------- */
+/* ---------- sound ---------- */
 let AC = null;
 function audioOn(){ try { if(!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if(AC.state === "suspended") AC.resume(); } catch(e){} }
 function beep(f, d, type, vol){
@@ -373,7 +398,7 @@ function rumble(){
   } catch(e){}
 }
 
-/* ---------- full-screen night sky + rocket ---------- */
+/* ---------- full-screen night sky ---------- */
 const cv = document.getElementById("space"), ctx = cv.getContext("2d");
 let W = 0, H = 0, DPR = 1;
 function resize(){
@@ -389,14 +414,11 @@ const clouds = Array.from({length: 8}, () => newCloud(true));
 let particles = [], confetti = [], meteors = [];
 let climb = 0, climbShown = 0, thrust = 0, shake = 0, boost = 0, wobble = 0, meteorTimer = 0;
 
-function newCloud(anywhere){
-  return { x: anywhere ? Math.random() * W : W + 160, y: H * (0.15 + Math.random() * 0.7), s: 0.7 + Math.random() * 1.0 };
-}
+function newCloud(anywhere){ return { x: anywhere ? Math.random() * W : W + 160, y: H * (0.15 + Math.random() * 0.7), s: 0.7 + Math.random() * 1.0 }; }
 function padY(){
-  const tb = document.getElementById("typebox");
   if(document.getElementById("game").classList.contains("on")){
-    const r = tb.getBoundingClientRect();
-    if(r.height > 0) return r.top - 70;
+    const r = document.getElementById("typebox").getBoundingClientRect();
+    if(r.height > 0) return r.top - 75;
   }
   return H - 150;
 }
@@ -406,22 +428,19 @@ function rocketXY(){ const py = padY(); return { x: W / 2, y: py - climbShown * 
 function emit(x, y, n, colors, spd){
   for(let i = 0; i < n; i++){
     const a = Math.random() * Math.PI * 2, s = Math.random() * spd;
-    particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - spd * 0.3, life: 1,
-      c: colors[(Math.random() * colors.length) | 0], r: Math.random() * 3 + 1 });
+    particles.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - spd * 0.3, life: 1, c: colors[(Math.random() * colors.length) | 0], r: Math.random() * 3 + 1 });
   }
 }
 function spawnConfetti(n){
   for(let i = 0; i < n; i++){
-    confetti.push({ x: Math.random() * W, y: -20 - Math.random() * 200, vx: (Math.random() - 0.5) * 3,
-      vy: 2 + Math.random() * 4, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3,
-      c: ["#6ee7ff","#ffd27f","#f472b6","#34d399","#a78bfa","#ffffff"][(Math.random() * 6) | 0],
-      w: 6 + Math.random() * 6, h: 10 + Math.random() * 6 });
+    confetti.push({ x: Math.random() * W, y: -20 - Math.random() * 200, vx: (Math.random() - 0.5) * 3, vy: 2 + Math.random() * 4,
+      rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.3,
+      c: ["#6ee7ff","#ffd27f","#f472b6","#34d399","#a78bfa","#ffffff"][(Math.random() * 6) | 0], w: 6 + Math.random() * 6, h: 10 + Math.random() * 6 });
   }
 }
 function drawCloud(c, alpha){
   if(alpha <= 0) return;
-  ctx.globalAlpha = alpha * 0.5;
-  ctx.fillStyle = "#6f78b0";
+  ctx.globalAlpha = alpha * 0.5; ctx.fillStyle = "#6f78b0";
   const s = c.s;
   ctx.beginPath();
   ctx.arc(c.x, c.y, 22 * s, 0, Math.PI * 2);
@@ -441,14 +460,12 @@ function drawNebula(p){
 function drawMoon(p){
   const a = Math.max(0, Math.min(1, (p - 0.25) / 0.5));
   if(a <= 0) return;
-  const r = 28 + p * 60;
-  const x = W * 0.8, y = topY() - 40 + (1 - p) * 60;
+  const r = 28 + p * 60, x = W * 0.8, y = topY() - 40 + (1 - p) * 60;
   ctx.globalAlpha = a;
   ctx.shadowColor = "rgba(220,225,255,.6)"; ctx.shadowBlur = 40;
   const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.2, x, y, r);
   g.addColorStop(0, "#f2f4ff"); g.addColorStop(1, "#7d86a0");
-  ctx.fillStyle = g;
-  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
   ctx.shadowBlur = 0;
   ctx.fillStyle = "rgba(80,88,110,.45)";
   [[-0.3,-0.2,0.22],[0.25,0.1,0.16],[-0.05,0.4,0.12],[0.4,-0.35,0.09]].forEach(([dx,dy,dr]) => {
@@ -457,51 +474,102 @@ function drawMoon(p){
   ctx.globalAlpha = 1;
 }
 function drawPad(){
-  const y = padY() + 50;
+  const y = padY() + 54;
   ctx.fillStyle = "#262b45"; ctx.fillRect(W / 2 - 90, y, 180, 14);
   ctx.fillStyle = "#3b4268"; ctx.fillRect(W / 2 - 60, y - 10, 120, 12);
   ctx.fillStyle = "#6ee7ff"; ctx.fillRect(W / 2 - 80, y + 4, 8, 4); ctx.fillRect(W / 2 + 72, y + 4, 8, 4);
 }
-/* draws a rocket at the origin of any canvas context, using a skin */
+
+/* ---------- the rocket (drawn at the origin of any canvas) ---------- */
+function bodyPath(g){
+  g.beginPath();
+  g.moveTo(0, -54);
+  g.bezierCurveTo(17, -40, 16, -8, 13, 18);
+  g.lineTo(-13, 18);
+  g.bezierCurveTo(-16, -8, -17, -40, 0, -54);
+  g.closePath();
+}
+function flameLayer(g, w, len, c0, c1){
+  const gr = g.createLinearGradient(0, 25, 0, 25 + len);
+  gr.addColorStop(0, c0); gr.addColorStop(1, c1);
+  g.fillStyle = gr;
+  g.beginPath();
+  g.moveTo(-w, 25);
+  g.quadraticCurveTo(-w * 0.7, 25 + len * 0.55, 0, 25 + len);
+  g.quadraticCurveTo(w * 0.7, 25 + len * 0.55, w, 25);
+  g.closePath(); g.fill();
+}
 function paintRocket(g, sk, fl){
+  /* layered flame: orange outside, yellow middle, blue-white core */
   if(fl > 0.05){
-    const l = 26 + Math.random() * 20 * fl;
-    const gr = g.createLinearGradient(0, 18, 0, 18 + l);
-    gr.addColorStop(0, "rgba(255,246,200,1)"); gr.addColorStop(0.4, "rgba(255,150,50,.9)"); gr.addColorStop(1, "rgba(255,40,0,0)");
-    g.fillStyle = gr;
-    g.beginPath(); g.moveTo(-11, 16); g.quadraticCurveTo(0, 18 + l * 1.25, 11, 16); g.closePath(); g.fill();
+    const L = (28 + Math.random() * 16) * Math.min(1.3, 0.35 + fl);
+    g.save(); g.globalCompositeOperation = "lighter";
+    flameLayer(g, 11, L * 1.35, "rgba(255,110,40,.95)", "rgba(255,40,0,0)");
+    flameLayer(g, 8, L, "rgba(255,215,100,1)", "rgba(255,140,40,0)");
+    flameLayer(g, 4.5, L * 0.55, "rgba(225,240,255,1)", "rgba(120,180,255,0)");
+    g.restore();
   }
-  if(sk.glow){ g.shadowColor = sk.glow; g.shadowBlur = 16; }
+  /* engine nozzle */
+  const nz = g.createLinearGradient(-11, 0, 11, 0);
+  nz.addColorStop(0, "#2b2f3a"); nz.addColorStop(0.5, "#8b93a7"); nz.addColorStop(1, "#22252e");
+  g.fillStyle = nz;
+  g.beginPath(); g.moveTo(-8, 17); g.lineTo(8, 17); g.lineTo(11, 27); g.lineTo(-11, 27); g.closePath(); g.fill();
+
+  if(sk.glow){ g.shadowColor = sk.glow; g.shadowBlur = 18; }
+  /* swept fins */
+  const fg = g.createLinearGradient(-30, 0, 30, 0);
+  fg.addColorStop(0, sk.fins); fg.addColorStop(0.5, sk.accent); fg.addColorStop(1, sk.fins);
   g.fillStyle = sk.fins;
-  g.beginPath(); g.moveTo(-15, 6); g.lineTo(-26, 24); g.lineTo(-13, 18); g.closePath(); g.fill();
-  g.beginPath(); g.moveTo(15, 6); g.lineTo(26, 24); g.lineTo(13, 18); g.closePath(); g.fill();
-  const bg = g.createLinearGradient(-14, 0, 14, 0);
-  bg.addColorStop(0, sk.body[0]); bg.addColorStop(0.5, sk.body[1]); bg.addColorStop(1, sk.body[2]);
-  g.fillStyle = bg;
-  g.beginPath(); g.moveTo(0, -44); g.quadraticCurveTo(16, -20, 14, 18); g.lineTo(-14, 18); g.quadraticCurveTo(-16, -20, 0, -44); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(-12, -2); g.quadraticCurveTo(-30, 8, -30, 28); g.lineTo(-20, 24); g.lineTo(-12, 18); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(12, -2); g.quadraticCurveTo(30, 8, 30, 28); g.lineTo(20, 24); g.lineTo(12, 18); g.closePath(); g.fill();
+
+  /* metallic body */
+  const bg = g.createLinearGradient(-15, 0, 15, 0);
+  bg.addColorStop(0, sk.body[2]); bg.addColorStop(0.35, sk.body[1]); bg.addColorStop(0.6, sk.body[1]); bg.addColorStop(1, sk.body[0]);
+  g.fillStyle = bg; bodyPath(g); g.fill();
   g.shadowBlur = 0;
-  g.fillStyle = sk.nose;
-  g.beginPath(); g.moveTo(0, -44); g.quadraticCurveTo(8, -34, 7, -28); g.lineTo(-7, -28); g.quadraticCurveTo(-8, -34, 0, -44); g.fill();
-  g.fillStyle = sk.win; g.beginPath(); g.arc(0, -8, 6, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = "rgba(255,255,255,.9)"; g.lineWidth = 2; g.stroke();
+
+  /* details clipped to the body: nose cone, stripes, panel lines, shine */
+  g.save(); bodyPath(g); g.clip();
+  g.fillStyle = sk.nose; g.fillRect(-20, -60, 40, 26);
+  g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(-20, -35, 40, 2);
+  g.fillStyle = sk.accent; g.fillRect(-20, 4, 40, 5); g.fillRect(-20, 11, 40, 2);
+  g.strokeStyle = "rgba(0,0,0,.18)"; g.lineWidth = 0.8;
+  g.beginPath(); g.moveTo(-20, -24); g.lineTo(20, -24); g.moveTo(-20, -2); g.lineTo(20, -2); g.stroke();
+  g.fillStyle = "rgba(0,0,0,.25)";
+  for(let x = -10; x <= 10; x += 5){ g.beginPath(); g.arc(x, -2, 0.7, 0, Math.PI * 2); g.fill(); }
+  const sh = g.createLinearGradient(-12, 0, -2, 0);
+  sh.addColorStop(0, "rgba(255,255,255,0)"); sh.addColorStop(0.5, "rgba(255,255,255,.35)"); sh.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = sh; g.fillRect(-12, -50, 10, 70);
+  g.restore();
+
+  /* center fin */
+  g.fillStyle = sk.fins; g.fillRect(-1.6, 6, 3.2, 20);
+
+  /* porthole with metal rim and glint */
+  const wg = g.createRadialGradient(-2, -17, 1, 0, -14, 7);
+  wg.addColorStop(0, "#ffffff"); wg.addColorStop(0.25, sk.win); wg.addColorStop(1, "#0b1230");
+  g.fillStyle = wg; g.beginPath(); g.arc(0, -14, 6.5, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#c9d1e3"; g.lineWidth = 2.4; g.stroke();
+  g.strokeStyle = "rgba(0,0,0,.35)"; g.lineWidth = 0.8; g.beginPath(); g.arc(0, -14, 8, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.arc(-2.4, -16.4, 1.6, 0, Math.PI * 2); g.fill();
+
+  /* outline */
+  g.strokeStyle = "rgba(0,0,0,.28)"; g.lineWidth = 1; bodyPath(g); g.stroke();
 }
 
 let last = performance.now();
 function frame(t){
   const dt = Math.min(0.05, (t - last) / 1000); last = t;
   const p = climbShown;
-
-  /* dusk sky that turns pitch black as you climb */
   const top = mix("#0d1438", "#000000", Math.min(1, p * 1.15));
   const bot = mix("#2a2363", "#05060f", Math.min(1, p * 1.05));
   const grad = ctx.createLinearGradient(0, 0, 0, H);
   grad.addColorStop(0, top); grad.addColorStop(1, bot);
   ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "rgba(0,0,8," + Math.min(0.85, p * 0.9).toFixed(3) + ")";
-  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(0,0,8," + Math.min(0.85, p * 0.9).toFixed(3) + ")"; ctx.fillRect(0, 0, W, H);
   drawNebula(p);
 
-  /* twinkling stars */
   boost *= Math.pow(0.02, dt);
   const speed = 0.3 + boost * 3 + p * 1.2;
   ctx.fillStyle = "#ffffff";
@@ -524,7 +592,6 @@ function frame(t){
   }
   ctx.globalAlpha = 1;
 
-  /* shooting stars */
   meteorTimer -= dt;
   if(meteorTimer <= 0){ meteorTimer = 1.5 + Math.random() * 3.5; meteors.push({ x: Math.random() * W, y: Math.random() * H * 0.4, vx: -9, vy: 4, life: 1 }); }
   for(const m of meteors){
@@ -538,11 +605,8 @@ function frame(t){
   ctx.globalAlpha = 1;
   meteors = meteors.filter(m => m.life > 0);
 
-  ctx.globalAlpha = Math.max(0, 1 - p * 3);
-  drawPad();
-  ctx.globalAlpha = 1;
+  ctx.globalAlpha = Math.max(0, 1 - p * 3); drawPad(); ctx.globalAlpha = 1;
 
-  /* rocket */
   climbShown += (climb - climbShown) * Math.min(1, dt * 2.5);
   thrust = Math.max(0, thrust - dt * 0.9);
   shake *= Math.pow(0.001, dt);
@@ -552,7 +616,7 @@ function frame(t){
   const sy = shake > 0.01 ? (Math.random() - 0.5) * 14 * shake : 0;
   if(thrust > 0.4){
     for(let i = 0; i < 3; i++){
-      particles.push({ x: r.x + (Math.random() - 0.5) * 12, y: r.y + 40, vx: (Math.random() - 0.5) * 1.4, vy: 2 + Math.random() * 2.5,
+      particles.push({ x: r.x + (Math.random() - 0.5) * 12, y: r.y + 42, vx: (Math.random() - 0.5) * 1.4, vy: 2 + Math.random() * 2.5,
         life: 1, c: Math.random() < 0.5 ? "#ffd27f" : "#ff8a3d", r: 2 + Math.random() * 2.5 });
     }
   }
@@ -560,15 +624,13 @@ function frame(t){
   ctx.translate(r.x + sx, r.y + sy);
   ctx.rotate(Math.sin(t / 600) * 0.035 + wobble);
   ctx.scale(1.35, 1.35);
-  paintRocket(ctx, SKINS[profile.skin] || SKINS.classic, thrust);
+  paintRocket(ctx, SKINS[profile.skin] || SKINS.classic, Math.max(thrust, 0.18));
   ctx.restore();
 
   particles = particles.filter(q => q.life > 0);
   for(const q of particles){
-    q.x += q.vx * dt * 60; q.y += q.vy * dt * 60; q.vy += 0.06 * dt * 60;
-    q.life -= dt * 1.4;
-    ctx.globalAlpha = Math.max(0, q.life);
-    ctx.fillStyle = q.c;
+    q.x += q.vx * dt * 60; q.y += q.vy * dt * 60; q.vy += 0.06 * dt * 60; q.life -= dt * 1.4;
+    ctx.globalAlpha = Math.max(0, q.life); ctx.fillStyle = q.c;
     ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2); ctx.fill();
   }
   confetti = confetti.filter(c => c.y < H + 40);
@@ -598,8 +660,10 @@ function renderMenu(){
   document.getElementById("mDust").textContent = "✨ " + profile.dust.toLocaleString();
   document.getElementById("mNext").textContent = r.next ? r.need.toLocaleString() + " XP to " + r.next : "Max rank reached!";
   document.getElementById("mXp").textContent = profile.xp.toLocaleString() + " XP";
+  document.getElementById("mMastered").textContent = masteredCount();
   document.getElementById("bestLine").textContent = "Best score: " + profile.best.toLocaleString();
   document.getElementById("menuPractice").hidden = !(profile.lastMissed && profile.lastMissed.length);
+  document.querySelectorAll(".mode").forEach(b => b.classList.toggle("on", b.dataset.mode === profile.mode));
   const bar = document.getElementById("mBar");
   bar.style.width = "0%";
   requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = (r.pct * 100) + "%"; }));
@@ -612,9 +676,9 @@ function renderHangar(){
     const card = document.createElement("div");
     card.className = "skin" + (profile.skin === id ? " on" : "");
     const c = document.createElement("canvas");
-    c.width = 160; c.height = 220; c.style.width = "80px"; c.style.height = "110px";
-    const g = c.getContext("2d"); g.scale(2, 2); g.translate(40, 60); g.scale(1.1, 1.1);
-    paintRocket(g, sk, 0);
+    c.width = 180; c.height = 240; c.style.width = "90px"; c.style.height = "120px";
+    const g = c.getContext("2d"); g.scale(2, 2); g.translate(45, 64); g.scale(1.05, 1.05);
+    paintRocket(g, sk, 0.6);
     const nm = document.createElement("div"); nm.className = "skinName"; nm.textContent = sk.name;
     const b = document.createElement("button"); b.className = "mini";
     const owned = profile.owned.includes(id);
@@ -645,18 +709,23 @@ function setMascot(emoji, cls){
   m.textContent = emoji; m.className = "mascot " + (cls || "");
   clearTimeout(m._t); m._t = setTimeout(() => { m.className = "mascot"; }, 700);
 }
-function showCombo(text){
+let comboQ = [], comboBusy = false;
+function showCombo(text){ comboQ.push(text); if(!comboBusy) nextCombo(); }
+function nextCombo(){
+  const text = comboQ.shift();
+  if(!text){ comboBusy = false; return; }
+  comboBusy = true;
   const d = document.createElement("div");
   d.className = "combo"; d.textContent = text;
   document.body.appendChild(d);
   setTimeout(() => d.remove(), 1500);
+  setTimeout(nextCombo, 900);
 }
 function floatText(text, el, color){
   const r = el.getBoundingClientRect();
   const d = document.createElement("div");
   d.className = "float"; d.textContent = text; d.style.color = color || "#ffd27f";
-  d.style.left = (r.left + r.width / 2 - 30) + "px";
-  d.style.top = (r.top - 10) + "px";
+  d.style.left = (r.left + r.width / 2 - 30) + "px"; d.style.top = (r.top - 10) + "px";
   document.body.appendChild(d);
   setTimeout(() => d.remove(), 1000);
 }
@@ -665,39 +734,53 @@ function countUp(el, to, ms, sign){
   const start = performance.now(), abs = Math.abs(to);
   function step(now){
     const k = Math.min(1, (now - start) / ms);
-    const v = Math.round(abs * (1 - Math.pow(1 - k, 3)));
-    el.textContent = (sign || "") + v.toLocaleString();
+    el.textContent = (sign || "") + Math.round(abs * (1 - Math.pow(1 - k, 3))).toLocaleString();
     if(k < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
 }
 
 /* ---------- game state ---------- */
-let qs = [], qi = 0, score = 0, streak = 0, bestStreak = 0, correct = 0, hintsUsed = 0, fastest = 99;
+let qs = [], qi = 0, NQ = ROUND, score = 0, streak = 0, bestStreak = 0, correct = 0, hintsUsed = 0, fastest = 99;
 let missed = [], results = [], bd = {};
+let endless = false, reverse = false, lives = 3, boosts = 0;
 let qStart = 0, locked = true, lastSec = null, usedHint = false;
 let sugg = [], suggIdx = 0;
 const input = document.getElementById("typed");
 const submitBtn = document.getElementById("submitBtn");
 const hintBtn = document.getElementById("hintBtn");
+const boostBtn = document.getElementById("boostBtn");
 const skipBtn = document.getElementById("skipBtn");
 const hintLine = document.getElementById("hintLine");
 const slabel = document.getElementById("slabel");
 
-function setControls(on){ input.disabled = !on; submitBtn.disabled = !on; hintBtn.disabled = !on || usedHint; skipBtn.disabled = !on; }
+function promptOf(it){ return reverse ? it[1] : it[0]; }
+function answerOf(it){ return reverse ? it[0] : it[1]; }
+
+function setControls(on){
+  input.disabled = !on; submitBtn.disabled = !on; skipBtn.disabled = !on;
+  hintBtn.disabled = !on || usedHint; boostBtn.disabled = !on || boosts <= 0;
+}
 function buildSteps(){
   const box = document.getElementById("steps"); box.innerHTML = "";
+  box.style.display = endless ? "none" : "flex";
+  if(endless) return;
   for(let i = 0; i < NQ; i++){ box.appendChild(document.createElement("i")); }
 }
 function updateHud(){
-  document.getElementById("alt").textContent = Math.round(correct / NQ * MOON_KM).toLocaleString() + " km";
+  const km = endless ? correct * KM_PER : Math.round(correct / NQ * MOON_KM);
+  document.getElementById("alt").textContent = km.toLocaleString() + " km";
   document.getElementById("score").textContent = score.toLocaleString();
   document.getElementById("streak").textContent = streak >= 2 ? streak + " 🔥" : streak;
-  document.getElementById("qnum").textContent = Math.min(qi + 1, NQ) + "/" + NQ;
-  document.querySelectorAll("#steps i").forEach((el, i) => {
-    el.classList.toggle("on", results[i] === true);
-    el.classList.toggle("miss", results[i] === false);
-  });
+  document.getElementById("qnum").textContent = endless ? "#" + (qi + 1) : Math.min(qi + 1, NQ) + "/" + NQ;
+  document.getElementById("lives").textContent = "❤️".repeat(Math.max(0, lives)) + "🖤".repeat(Math.max(0, 3 - lives));
+  boostBtn.textContent = "⏱ +10s ×" + boosts;
+  if(!endless){
+    document.querySelectorAll("#steps i").forEach((el, i) => {
+      el.classList.toggle("on", results[i] === true);
+      el.classList.toggle("miss", results[i] === false);
+    });
+  }
 }
 
 /* autocorrect chips */
@@ -706,8 +789,7 @@ function renderSuggest(){
   box.innerHTML = "";
   sugg.forEach((c, i) => {
     const b = document.createElement("button");
-    b.type = "button";
-    b.className = "chip" + (i === suggIdx ? " on" : "");
+    b.type = "button"; b.className = "chip" + (i === suggIdx ? " on" : "");
     b.textContent = (i === suggIdx ? "↵ " : "") + c;
     b.onmousedown = e => e.preventDefault();
     b.onclick = () => applySuggestion(i);
@@ -731,18 +813,24 @@ function handleEnter(){
   else answer(input.value);
 }
 
-/* countdown 3, 2, 1, LIFTOFF then start */
 function startGame(list){
   audioOn();
   gameToken++;
   const token = gameToken;
   clearInterval(tickId);
-  qs = list && list.length ? shuffle(list) : shuffle(DATA).slice(0, ROUND);
-  NQ = qs.length;
+  const practice = !!(list && list.length);
+  reverse = profile.mode === "reverse";
+  endless = profile.mode === "endless" && !practice;
+  qs = practice ? shuffle(list) : endless ? weightedOrder(DATA) : weightedOrder(DATA).slice(0, ROUND);
+  NQ = endless ? 0 : qs.length;
   qi = 0; score = 0; streak = 0; bestStreak = 0; correct = 0; hintsUsed = 0; fastest = 99;
   missed = []; results = []; bd = { correct: 0, speed: 0, streak: 0, penalty: 0 };
+  lives = 3; boosts = 0;
   climb = 0; thrust = 0; boost = 0; usedHint = false;
   show("game");
+  document.getElementById("livesStat").hidden = !endless;
+  document.getElementById("qLabel").textContent = reverse ? "Which state has the capital" : "What is the capital of";
+  input.placeholder = reverse ? "Type the state…" : "Type the capital…";
   buildSteps(); updateHud(); setFeed(""); setMascot("🧑‍🚀");
   document.getElementById("state").textContent = "";
   input.value = ""; input.className = ""; hintLine.textContent = ""; clearSuggest();
@@ -766,13 +854,14 @@ function startGame(list){
 }
 
 function nextQ(){
-  if(qi >= NQ) return finish();
+  if(!endless && qi >= NQ) return finish();
+  if(endless && lives <= 0) return finish();
+  if(endless && qi >= qs.length) qs = qs.concat(weightedOrder(DATA));
   const it = qs[qi];
-  document.getElementById("state").textContent = it[0];
   const st = document.getElementById("state");
+  st.textContent = promptOf(it);
   st.style.animation = "none"; void st.offsetWidth; st.style.animation = "";
-  usedHint = false; hintLine.textContent = "";
-  hintBtn.textContent = "💡 Hint";
+  usedHint = false; hintLine.textContent = ""; hintBtn.textContent = "💡 Hint";
   input.value = ""; input.className = "";
   clearSuggest();
   locked = false; setControls(true);
@@ -789,7 +878,7 @@ function tick(){
   const secs = Math.ceil(left);
   document.getElementById("secs").textContent = secs;
   const arc = document.getElementById("ringArc");
-  arc.style.strokeDashoffset = 175.93 * (1 - left / TIME);
+  arc.style.strokeDashoffset = 175.93 * (1 - Math.min(1, left / TIME));
   arc.style.stroke = left <= 5 ? "#f87171" : left <= 10 ? "#ffd27f" : "#6ee7ff";
   if(secs !== lastSec){
     if(secs <= 5 && secs > 0){
@@ -802,20 +891,27 @@ function tick(){
   if(left <= 0 && !locked) answer(null);
 }
 
+function loseLife(){
+  if(!endless) return;
+  lives--;
+  if(lives > 0) showCombo(lives === 1 ? "💔 LAST LIFE!" : "💔 " + lives + " LIVES LEFT");
+}
+
 function answer(typed){
   if(locked) return;
   locked = true;
   clearInterval(tickId);
   clearSuggest();
-  const it = qs[qi];
-  const ok = typed !== null && isCorrect(typed, it[1]);
+  const it = qs[qi], ans = answerOf(it);
+  const ok = typed !== null && isCorrect(typed, ans);
   setControls(false);
+  record(it[0], ok);
   const lp = rocketXY();
   const token = gameToken;
 
   if(ok){
     const used = (performance.now() - qStart) / 1000;
-    const left = Math.max(0, TIME - used);
+    const left = Math.max(0, Math.min(TIME, TIME - used));
     fastest = Math.min(fastest, used);
     correct++; streak++; bestStreak = Math.max(bestStreak, streak);
     results[qi] = true;
@@ -825,20 +921,24 @@ function answer(typed){
     const pts = base + spd + stk;
     bd.correct += base; bd.speed += spd; bd.streak += stk;
     score += pts;
-    climb = correct / NQ;
+    climb = endless ? Math.min(1, correct / 10) : correct / NQ;
     thrust = 1.2; boost = 1; wobble = 0;
-    input.value = it[1];
-    input.className = "right";
+    input.value = ans; input.className = "right";
     flash();
     emit(lp.x, lp.y, 70, ["#6ee7ff", "#ffd27f", "#ffffff", "#34d399", "#a78bfa"], 10);
     floatText("+" + pts, input);
-    setFeed("Yes! " + it[1] + " · +" + base + " answer, +" + spd + " speed" + (stk ? ", +" + stk + " streak" : ""));
+    setFeed("Yes! " + promptOf(it) + " → " + ans + " · +" + base + " answer, +" + spd + " speed" + (stk ? ", +" + stk + " streak" : ""));
     setMascot(streak >= 3 ? "🤩" : "😎", "happy");
     beep(660, 0.12, "triangle", 0.15);
     setTimeout(() => beep(880, 0.12, "triangle", 0.15), 110);
     setTimeout(() => beep(1320, 0.2, "triangle", 0.15), 220);
     if(streak >= 3 && streak % 3 === 0) showCombo("🔥 " + streak + " IN A ROW!");
-    if(used < 3) setTimeout(() => showCombo("⚡ LIGHTNING FAST!"), streak % 3 === 0 && streak >= 3 ? 700 : 0);
+    if(used < 3) showCombo("⚡ LIGHTNING FAST!");
+    if(streak % 5 === 0 && boosts < 3){ boosts++; showCombo("⏱ TIME BOOST EARNED!"); }
+    if(endless && correct % 10 === 0){
+      showCombo(MILESTONES[Math.min(MILESTONES.length - 1, correct / 10 - 1)]);
+      spawnConfetti(120);
+    }
   } else {
     streak = 0; shake = 1; thrust = 0; wobble = 0.25;
     results[qi] = false;
@@ -850,12 +950,18 @@ function answer(typed){
     emit(lp.x, lp.y, 30, ["#f87171", "#ffb36b", "#ffffff"], 4);
     let extra = "";
     if(typed){
-      const other = DATA.find(d => squash(d[1]) === squash(typed));
-      if(other && other[0] !== it[0]) extra = " (" + other[1] + " is the capital of " + other[0] + ")";
+      if(reverse){
+        const other = DATA.find(d => squash(d[0]) === squash(typed));
+        if(other && other[0] !== it[0]) extra = " (" + other[0] + "'s capital is " + other[1] + ")";
+      } else {
+        const other = DATA.find(d => squash(d[1]) === squash(typed));
+        if(other && other[0] !== it[0]) extra = " (" + other[1] + " is the capital of " + other[0] + ")";
+      }
     }
-    setFeed((typed === null ? "Out of time! " : "Not quite. ") + "Answer: " + it[1] + extra);
+    setFeed((typed === null ? "Out of time! " : "Not quite. ") + "Answer: " + ans + extra);
     setMascot(typed === null ? "😵" : "😬", "sad");
     beep(200, 0.35, "sawtooth", 0.12);
+    loseLife();
   }
   updateHud();
   qi++;
@@ -867,14 +973,16 @@ function skip(){
   locked = true;
   clearInterval(tickId);
   clearSuggest();
-  const it = qs[qi];
+  const it = qs[qi], ans = answerOf(it);
   const token = gameToken;
+  record(it[0], false);
   streak = 0; results[qi] = false; missed.push(it);
   setControls(false);
-  input.value = it[1];
-  setFeed("Skipped. Answer: " + it[1]);
+  input.value = ans;
+  setFeed("Skipped. Answer: " + ans);
   setMascot("🤔", "sad");
   beep(400, 0.2, "triangle", 0.1);
+  loseLife();
   updateHud();
   qi++;
   setTimeout(() => { if(token === gameToken) nextQ(); }, 2000);
@@ -883,22 +991,37 @@ function skip(){
 function useHint(){
   if(locked || usedHint) return;
   usedHint = true; hintsUsed++;
-  const cap = qs[qi][1];
-  hintLine.textContent = cap.split(" ").map(w => w[0] + "_".repeat(w.length - 1)).join("   ");
+  const ans = answerOf(qs[qi]);
+  hintLine.textContent = ans.split(" ").map(w => w[0] + "_".repeat(w.length - 1)).join("   ");
   hintBtn.disabled = true; hintBtn.textContent = "Hint used";
   beep(520, 0.1, "triangle", 0.1);
   input.focus();
 }
 
-/* ---------- end of mission: bonuses, tally, XP, stardust ---------- */
+function useBoost(){
+  if(locked || boosts <= 0) return;
+  boosts--;
+  qStart += 10000;
+  floatText("+10s", document.getElementById("ringWrap"), "#6ee7ff");
+  beep(1200, 0.12, "sine", 0.12); setTimeout(() => beep(1500, 0.12, "sine", 0.12), 100);
+  updateHud(); setControls(true);
+  tick();
+  input.focus();
+}
+
+/* ---------- end of mission ---------- */
 function finish(){
   clearInterval(tickId);
   locked = true;
+  const asked = endless ? qi : NQ;
   const badges = [];
-  if(correct === NQ && NQ >= 5) badges.push(["🌙", "Perfect Mission", 500]);
-  if(hintsUsed === 0 && correct >= Math.ceil(NQ * 0.7)) badges.push(["🧠", "No Hints Needed", 200]);
+  if(!endless && correct === NQ && NQ >= 5) badges.push(["🌙", "Perfect Mission", 500]);
+  if(endless && correct >= 20) badges.push(["🔴", "Reached Mars (20+)", 600]);
+  else if(endless && correct >= 10) badges.push(["🌙", "Passed the Moon (10+)", 300]);
+  if(hintsUsed === 0 && correct >= Math.max(5, Math.ceil(asked * 0.7))) badges.push(["🧠", "No Hints Needed", 200]);
   if(bestStreak >= 5) badges.push(["🔥", "On Fire (5+ streak)", 150]);
   if(fastest < 3) badges.push(["⚡", "Speed Demon (under 3s)", 100]);
+  if(reverse && correct >= 7) badges.push(["🔄", "Reverse Master", 150]);
   const bonus = badges.reduce((s, b) => s + b[2], 0);
   score += bonus;
 
@@ -906,17 +1029,18 @@ function finish(){
   const oldBest = profile.best;
   const dustGain = Math.floor(score / 25) + badges.length * 5;
   profile.xp += score; profile.dust += dustGain; profile.best = Math.max(profile.best, score);
-  profile.games++; profile.lastMissed = missed.slice();
+  profile.games++; profile.lastMissed = missed.filter((m, i, a) => a.indexOf(m) === i);
   saveProfile();
   const newRank = rankInfo(profile.xp);
 
-  const ratio = correct / NQ;
-  document.getElementById("overTitle").textContent =
-    ratio === 1 ? "🌙 Moon landing!" : ratio >= 0.7 ? "Almost to the Moon!" : ratio >= 0.4 ? "Orbit reached!" : "Back to Earth";
+  const ratio = asked ? correct / asked : 0;
+  document.getElementById("overTitle").textContent = endless
+    ? (correct >= 20 ? "🔴 Mars mission!" : correct >= 10 ? "🌙 Past the Moon!" : "🚀 " + correct + " states flown")
+    : (ratio === 1 ? "🌙 Moon landing!" : ratio >= 0.7 ? "Almost to the Moon!" : ratio >= 0.4 ? "Orbit reached!" : "Back to Earth");
   document.getElementById("newBest").hidden = !(score > oldBest && score > 0);
 
   const rows = [
-    ["✅", "Correct answers (" + correct + "/" + NQ + ")", bd.correct],
+    ["✅", "Correct answers (" + correct + "/" + asked + ")", bd.correct],
     ["⚡", "Speed bonus", bd.speed],
     ["🔥", "Streak bonus", bd.streak]
   ];
@@ -931,7 +1055,7 @@ function finish(){
 
   const review = document.getElementById("review");
   review.innerHTML = "";
-  missed.forEach(m => {
+  profile.lastMissed.forEach(m => {
     const row = document.createElement("div"); row.className = "rv";
     const a = document.createElement("span"); a.textContent = m[0];
     const b = document.createElement("b"); b.textContent = m[1];
@@ -989,23 +1113,24 @@ function finish(){
 /* ---------- inputs and buttons ---------- */
 input.addEventListener("input", () => {
   if(locked) return;
-  sugg = getSuggestions(input.value); suggIdx = 0;
+  sugg = getSuggestions(input.value, reverse ? STATES : CAPS); suggIdx = 0;
   renderSuggest();
 });
 input.addEventListener("keydown", e => {
   if(e.key === "Enter"){ e.preventDefault(); handleEnter(); }
-  else if((e.key === "Tab" || e.key === "ArrowDown") && sugg.length){
-    e.preventDefault(); suggIdx = (suggIdx + 1) % sugg.length; renderSuggest();
-  } else if(e.key === "ArrowUp" && sugg.length){
-    e.preventDefault(); suggIdx = (suggIdx - 1 + sugg.length) % sugg.length; renderSuggest();
-  }
+  else if((e.key === "Tab" || e.key === "ArrowDown") && sugg.length){ e.preventDefault(); suggIdx = (suggIdx + 1) % sugg.length; renderSuggest(); }
+  else if(e.key === "ArrowUp" && sugg.length){ e.preventDefault(); suggIdx = (suggIdx - 1 + sugg.length) % sugg.length; renderSuggest(); }
 });
 submitBtn.onclick = handleEnter;
 hintBtn.onclick = useHint;
+boostBtn.onclick = useBoost;
 skipBtn.onclick = skip;
+document.querySelectorAll(".mode").forEach(b => b.onclick = () => {
+  audioOn(); profile.mode = b.dataset.mode; saveProfile(); renderMenu(); beep(700, 0.08, "triangle", 0.1);
+});
 document.getElementById("startBtn").onclick = () => startGame();
 document.getElementById("againBtn").onclick = () => startGame();
-document.getElementById("practiceBtn").onclick = () => startGame(missed.slice());
+document.getElementById("practiceBtn").onclick = () => startGame(profile.lastMissed.slice());
 document.getElementById("menuPractice").onclick = () => startGame(profile.lastMissed.slice());
 document.getElementById("menuBtn").onclick = () => show("menu");
 document.getElementById("hangarBtn").onclick = () => show("hangar");
