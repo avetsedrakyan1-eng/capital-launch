@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US State Capitals Study App</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#5d6675;--accent:#2f6fdb;--ok:#2e8b57;--bad:#c0392b;--line:#d9dde5}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#14171d;--card:#1e232c;--ink:#e8ebf1;--muted:#9aa3b2;--accent:#6ea8ff;--ok:#4cc38a;--bad:#ff7b6b;--line:#333a46}}
+:root[data-theme="dark"]{--bg:#14171d;--card:#1e232c;--ink:#e8ebf1;--muted:#9aa3b2;--accent:#6ea8ff;--ok:#4cc38a;--bad:#ff7b6b;--line:#333a46}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif;line-height:1.4}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 12px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1}
+button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.active{outline:2px solid var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:12px}
+.big{font-size:26px;font-weight:bold;text-align:center;min-height:70px;display:flex;align-items:center;justify-content:center}
+.answer{text-align:center;color:var(--accent);font-size:20px;min-height:30px;margin-top:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.opts button{display:block;width:100%;text-align:left;margin:6px 0}
+.ok{background:var(--ok)!important;color:#fff!important;border-color:var(--ok)!important}
+.bad{background:var(--bad)!important;color:#fff!important;border-color:var(--bad)!important}
+.muted{color:var(--muted);font-size:14px;text-align:center}
+input{font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);width:100%;margin-top:6px}
+.track{position:relative;height:170px;background:linear-gradient(#070b1f,#22336e);border-radius:12px;overflow:hidden;margin-bottom:10px}
+.track::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,#fff 0 1px,transparent 2px),radial-gradient(circle at 40% 80%,#fff 0 1px,transparent 2px),radial-gradient(circle at 85% 20%,#fff 0 1px,transparent 2px);opacity:.7}
+.rocket{position:absolute;left:50%;transform:translateX(-50%);bottom:4px;font-size:36px;transition:bottom .6s ease-out}
+.timerbar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+#timerFill{height:100%;width:100%;background:var(--accent);transition:width 1s linear}
+</style>
+</head>
+<body>
+<main>
+<h1>US State Capitals</h1>
+<div class="tabs">
+  <button id="tabCards" class="active">Flashcards</button>
+  <button id="tabQuiz">Quiz</button>
+  <button id="tabGame">Rocket Game</button>
+  <button id="tabList">All States</button>
+</div>
+
+<section id="secCards">
+  <div class="panel">
+    <div class="muted" id="cardCount"></div>
+    <div class="big" id="cardState"></div>
+    <div class="answer" id="cardAnswer"></div>
+    <div class="row">
+      <button id="reveal" class="primary">Show capital</button>
+      <button id="missed">Missed it</button>
+      <button id="gotit">Got it</button>
+    </div>
+  </div>
+  <div class="muted">Got it cards are removed from the rotation until you reset.</div>
+  <div class="row"><button id="resetProgress">Reset progress</button></div>
+</section>
+
+<section id="secQuiz" hidden>
+  <div class="panel">
+    <div class="muted" id="quizProgress"></div>
+    <div class="big" id="quizQ"></div>
+    <div class="opts" id="quizOpts"></div>
+    <div class="row"><button id="quizNext" class="primary" hidden>Next</button></div>
+  </div>
+  <div class="panel" id="quizResult" hidden></div>
+  <div class="row"><button id="quizRestart">New 10-question quiz</button></div>
+</section>
+
+<section id="secGame" hidden>
+  <div class="panel">
+    <div class="muted" id="gameInfo"></div>
+    <div class="track"><div id="rocket" class="rocket">🚀</div></div>
+    <div class="timerbar"><div id="timerFill"></div></div>
+    <div class="muted" id="timerText"></div>
+    <div class="big" id="gameQ"></div>
+    <div class="opts" id="gameOpts"></div>
+    <div class="answer" id="gameFeedback"></div>
+  </div>
+  <div class="row"><button id="gameRestart" class="primary" hidden>Launch new round</button></div>
+</section>
+
+<section id="secList" hidden>
+  <div class="panel">
+    <input id="filter" placeholder="Search a state or capital">
+    <div id="listBody" style="margin-top:12px"></div>
+  </div>
+</section>
+</main>
+
+<script>
+const DATA = [
+["Alabama","Montgomery"],["Alaska","Juneau"],["Arizona","Phoenix"],["Arkansas","Little Rock"],
+["California","Sacramento"],["Colorado","Denver"],["Connecticut","Hartford"],["Delaware","Dover"],
+["Florida","Tallahassee"],["Georgia","Atlanta"],["Hawaii","Honolulu"],["Idaho","Boise"],
+["Illinois","Springfield"],["Indiana","Indianapolis"],["Iowa","Des Moines"],["Kansas","Topeka"],
+["Kentucky","Frankfort"],["Louisiana","Baton Rouge"],["Maine","Augusta"],["Maryland","Annapolis"],
+["Massachusetts","Boston"],["Michigan","Lansing"],["Minnesota","Saint Paul"],["Mississippi","Jackson"],
+["Missouri","Jefferson City"],["Montana","Helena"],["Nebraska","Lincoln"],["Nevada","Carson City"],
+["New Hampshire","Concord"],["New Jersey","Trenton"],["New Mexico","Santa Fe"],["New York","Albany"],
+["North Carolina","Raleigh"],["North Dakota","Bismarck"],["Ohio","Columbus"],["Oklahoma","Oklahoma City"],
+["Oregon","Salem"],["Pennsylvania","Harrisburg"],["Rhode Island","Providence"],["South Carolina","Columbia"],
+["South Dakota","Pierre"],["Tennessee","Nashville"],["Texas","Austin"],["Utah","Salt Lake City"],
+["Vermont","Montpelier"],["Virginia","Richmond"],["Washington","Olympia"],["West Virginia","Charleston"],
+["Wisconsin","Madison"],["Wyoming","Cheyenne"]
+];
+
+const KEY = "state-capitals-v1";
+function loadLearned(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function saveLearned(obj){ try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch(e){} }
+let learned = loadLearned();
+
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+
+/* Tabs */
+const tabs = {tabCards:"secCards", tabQuiz:"secQuiz", tabGame:"secGame", tabList:"secList"};
+function show(tab){
+  for(const t in tabs){
+    document.getElementById(t).classList.toggle("active", t===tab);
+    document.getElementById(tabs[t]).hidden = (t!==tab);
+  }
+  if(tab!=="tabGame") clearInterval(gtimer);
+  if(tab==="tabQuiz") startQuiz();
+  if(tab==="tabGame") startGame();
+  if(tab==="tabList") renderList("");
+}
+for(const t in tabs){ document.getElementById(t).onclick = ()=>show(t); }
+
+/* Flashcards */
+let deck = [];
+let current = null;
+function buildDeck(){
+  deck = shuffle(DATA.filter(d => !learned[d[0]]));
+}
+function nextCard(){
+  if(deck.length===0){ buildDeck(); }
+  if(deck.length===0){
+    document.getElementById("cardState").textContent = "All done!";
+    document.getElementById("cardAnswer").textContent = "You marked every state as learned. Reset to start again.";
+    document.getElementById("cardCount").textContent = "";
+    current = null;
+    return;
+  }
+  current = deck.shift();
+  document.getElementById("cardState").textContent = current[0];
+  document.getElementById("cardAnswer").textContent = "";
+  const remaining = DATA.length - Object.keys(learned).length;
+  document.getElementById("cardCount").textContent = "Left to learn: " + remaining + " of " + DATA.length;
+}
+document.getElementById("reveal").onclick = ()=>{
+  if(current) document.getElementById("cardAnswer").textContent = current[1];
+};
+document.getElementById("gotit").onclick = ()=>{
+  if(!current) return;
+  learned[current[0]] = true; saveLearned(learned);
+  nextCard();
+};
+document.getElementById("missed").onclick = ()=>{
+  if(!current) return;
+  deck.push(current);
+  nextCard();
+};
+document.getElementById("resetProgress").onclick = ()=>{
+  learned = {}; saveLearned(learned); buildDeck(); nextCard();
+};
+
+/* Quiz */
+let quiz = [], qi = 0, score = 0;
+function startQuiz(){
+  quiz = shuffle(DATA).slice(0,10);
+  qi = 0; score = 0;
+  document.getElementById("quizResult").hidden = true;
+  document.getElementById("quizNext").hidden = true;
+  renderQ();
+}
+function renderQ(){
+  const item = quiz[qi];
+  document.getElementById("quizProgress").textContent = "Question " + (qi+1) + " of " + quiz.length + " • Score: " + score;
+  document.getElementById("quizQ").textContent = "Capital of " + item[0] + "?";
+  const wrong = shuffle(DATA.filter(d=>d[1]!==item[1])).slice(0,3).map(d=>d[1]);
+  const options = shuffle([item[1]].concat(wrong));
+  const box = document.getElementById("quizOpts");
+  box.innerHTML = "";
+  options.forEach(opt=>{
+    const b = document.createElement("button");
+    b.textContent = opt;
+    b.onclick = ()=>answer(b, opt, item[1]);
+    box.appendChild(b);
+  });
+  document.getElementById("quizNext").hidden = true;
+}
+function answer(btn, picked, correct){
+  const all = document.querySelectorAll("#quizOpts button");
+  all.forEach(b=>{ b.disabled = true; if(b.textContent===correct) b.classList.add("ok"); });
+  if(picked===correct){ score++; } else { btn.classList.add("bad"); }
+  document.getElementById("quizProgress").textContent = "Question " + (qi+1) + " of " + quiz.length + " • Score: " + score;
+  const nextBtn = document.getElementById("quizNext");
+  nextBtn.hidden = false;
+  nextBtn.textContent = (qi === quiz.length-1) ? "See results" : "Next";
+}
+document.getElementById("quizNext").onclick = ()=>{
+  if(qi < quiz.length-1){ qi++; renderQ(); }
+  else {
+    const r = document.getElementById("quizResult");
+    r.hidden = false;
+    r.innerHTML = "<div class='big'>" + score + " / " + quiz.length + "</div><div class='muted'>Tap New quiz to try again.</div>";
+    document.getElementById("quizNext").hidden = true;
+  }
+};
+document.getElementById("quizRestart").onclick = startQuiz;
+
+/* Rocket game: 10 questions, 20 seconds each, rocket climbs on each correct answer */
+const GAME_Q = 10, GAME_TIME = 20;
+let gq = [], gi = 0, gscore = 0, gtimer = null, gleft = 0, ganswered = false;
+function startGame(){
+  clearInterval(gtimer);
+  gq = shuffle(DATA).slice(0, GAME_Q); gi = 0; gscore = 0;
+  document.getElementById("gameRestart").hidden = true;
+  document.getElementById("rocket").style.bottom = "4px";
+  gameQuestion();
+}
+function gameQuestion(){
+  if(gi >= GAME_Q){ endGame(); return; }
+  ganswered = false;
+  const item = gq[gi];
+  document.getElementById("gameInfo").textContent = "Question " + (gi+1) + " of " + GAME_Q + " • Correct: " + gscore;
+  document.getElementById("gameQ").textContent = "Capital of " + item[0] + "?";
+  document.getElementById("gameFeedback").textContent = "";
+  const wrong = shuffle(DATA.filter(d => d[1] !== item[1])).slice(0,3).map(d => d[1]);
+  const opts = shuffle([item[1]].concat(wrong));
+  const box = document.getElementById("gameOpts");
+  box.innerHTML = "";
+  opts.forEach(o => {
+    const b = document.createElement("button");
+    b.textContent = o;
+    b.onclick = () => gameAnswer(o);
+    box.appendChild(b);
+  });
+  gleft = GAME_TIME; updateTimer();
+  clearInterval(gtimer);
+  gtimer = setInterval(() => {
+    gleft--; updateTimer();
+    if(gleft <= 0){ clearInterval(gtimer); gameAnswer(null); }
+  }, 1000);
+}
+function updateTimer(){
+  document.getElementById("timerText").textContent = "Time left: " + gleft + "s";
+  document.getElementById("timerFill").style.width = (gleft / GAME_TIME * 100) + "%";
+}
+function gameAnswer(picked){
+  if(ganswered) return;
+  ganswered = true;
+  clearInterval(gtimer);
+  const item = gq[gi];
+  const btns = document.querySelectorAll("#gameOpts button");
+  btns.forEach(b => { b.disabled = true; if(b.textContent === item[1]) b.classList.add("ok"); });
+  const fb = document.getElementById("gameFeedback");
+  if(picked === item[1]){
+    gscore++;
+    fb.textContent = "🚀 Up we go! " + item[0] + " = " + item[1];
+    document.getElementById("rocket").style.bottom = (4 + gscore * 11) + "px";
+  } else {
+    btns.forEach(b => { if(b.textContent === picked) b.classList.add("bad"); });
+    fb.textContent = picked === null ? "Time's up! Answer: " + item[1] : "Not quite. Answer: " + item[1];
+  }
+  gi++;
+  setTimeout(gameQuestion, 1800);
+}
+function endGame(){
+  clearInterval(gtimer);
+  document.getElementById("gameQ").textContent = gscore >= GAME_Q * 0.7 ? "Mission complete! 🌟" : "Good practice! Try again 🛰️";
+  document.getElementById("gameOpts").innerHTML = "";
+  document.getElementById("gameFeedback").textContent = "You got " + gscore + " of " + GAME_Q + " right.";
+  document.getElementById("timerText").textContent = "";
+  document.getElementById("timerFill").style.width = "0%";
+  document.getElementById("gameInfo").textContent = "Final score: " + gscore + " / " + GAME_Q;
+  document.getElementById("gameRestart").hidden = false;
+}
+document.getElementById("gameRestart").onclick = startGame;
+
+/* All states list */
+function renderList(filter){
+  const f = filter.trim().toLowerCase();
+  const rows = DATA.filter(d => !f || d[0].toLowerCase().includes(f) || d[1].toLowerCase().includes(f))
+    .map(d => "<tr><td style='padding:6px 8px;border-bottom:1px solid var(--line)'>" + d[0] + "</td><td style='padding:6px 8px;border-bottom:1px solid var(--line)'><b>" + d[1] + "</b></td></tr>")
+    .join("");
+  document.getElementById("listBody").innerHTML = "<table style='width:100%;border-collapse:collapse'><tr><th style='text-align:left;padding:6px 8px'>State</th><th style='text-align:left;padding:6px 8px'>Capital</th></tr>" + rows + "</table>";
+}
+document.getElementById("filter").oninput = e => renderList(e.target.value);
+
+buildDeck(); nextCard();
+</script>
+</body>
+</html>
