@@ -8,7 +8,10 @@ Type the capital of each state before the 20-second timer runs out. Every correc
 
 ## Features
 
-- **Three modes:** Classic (10 states), Endless (keep going until you lose 3 lives, passing the Moon and Mars), and Reverse (see the capital, type the state).
+- **Four modes:** Classic (10 states), Endless (keep going until you lose 3 lives), Reverse (see the capital, type the state), and Map (a state glows on a US map and you name its capital).
+- **New places:** in Endless, every 10 correct answers takes you to a new destination: the Moon, Mars, Jupiter, Saturn, then Neptune.
+- **Group challenges:** tap "Challenge friends" to play a round, then share the link. Everyone who opens it gets the same states, and each player's score is added to the leaderboard inside the link.
+- **Home button:** leave a game at any time (tap twice to confirm).
 - **Weak-spot learning:** states you miss come back more often, and the menu tracks how many of the 50 you've mastered.
 - **Time Boost:** every 5 correct in a row earns a power-up that adds 10 seconds.
 - **Autocorrect:** misspell a capital and the right spelling pops up. Press Enter to fix it, then Enter again to answer.
@@ -35,3 +38,7 @@ Pull requests are welcome. Ideas: more study sets (state nicknames, abbreviation
 ## License
 
 MIT. See `LICENSE`.
+
+## Map data
+
+`map-data.js` holds simplified US state shapes from [us-atlas](https://github.com/topojson/us-atlas), which is based on public domain US Census Bureau data.

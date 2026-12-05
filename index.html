@@ -29,6 +29,8 @@ h1.ovt{margin:18px 0 6px;font-size:clamp(30px,7vw,46px)}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #33217f}
 .btn.alt{background:linear-gradient(180deg,#22d3ee,#0e8fb0);box-shadow:0 6px 0 #075a70,0 10px 26px rgba(34,211,238,.3)}
 .btn.alt:active{box-shadow:0 2px 0 #075a70}
+.btn.warm{background:linear-gradient(180deg,#fb923c,#e0592a);box-shadow:0 6px 0 #8a3414,0 10px 26px rgba(251,146,60,.3)}
+.btn.warm:active{box-shadow:0 2px 0 #8a3414}
 .btn.ghost{background:#141833;box-shadow:0 6px 0 #080a1a;color:#dfe3ff}
 .btn.ghost:active{box-shadow:0 2px 0 #080a1a}
 .hint{text-align:center;color:var(--muted);font-size:13px;text-shadow:0 2px 8px #000;line-height:1.6}
@@ -43,16 +45,31 @@ h1.ovt{margin:18px 0 6px;font-size:clamp(30px,7vw,46px)}
 .mastery b{color:var(--cyan)}
 .bar{height:10px;border-radius:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 8px}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink));border-radius:6px;transition:width 1.2s ease-out;box-shadow:0 0 12px rgba(167,139,250,.6)}
-.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
 .mode{font:inherit;font-weight:800;font-size:15px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;line-height:1.25;backdrop-filter:blur(8px);transition:border-color .2s,background .2s}
 .mode small{display:block;color:var(--muted);font-weight:600;font-size:11px;margin-top:2px}
 .mode.on{border-color:var(--cyan);box-shadow:0 0 14px rgba(110,231,255,.3);background:rgba(110,231,255,.12)}
 
+/* challenge */
+.chBanner{border-color:rgba(251,146,60,.55);box-shadow:0 0 22px rgba(251,146,60,.2);margin-bottom:12px}
+.chHead{font-size:16px;line-height:1.4}
+.chHead b{color:#fb923c}
+.lb{margin-top:8px}
+.lbr{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.lbr:last-child{border-bottom:0}
+.lbr b{font-variant-numeric:tabular-nums;color:var(--gold)}
+.lbr.me{color:var(--cyan);font-weight:800}
+.nameRow{display:flex;gap:8px;margin-top:10px}
+#nameIn{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(6,8,20,.9);color:#fff;outline:none}
+#nameIn:focus{border-color:var(--cyan)}
+.shareMsg{margin-top:8px;font-size:13px;color:var(--good);min-height:18px;word-break:break-all}
+#linkBox{width:100%;margin-top:6px;font:inherit;font-size:12px;padding:8px;border-radius:8px;border:1px solid var(--line);background:rgba(6,8,20,.9);color:#c3c9ea}
+
 /* HUD */
 .hud{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0;backdrop-filter:blur(8px)}
-.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
-.stat small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat small{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.8px;white-space:nowrap}
 .ring{position:relative;width:66px;height:66px;flex:0 0 auto;background:var(--panel);border-radius:50%;backdrop-filter:blur(8px)}
 .ring svg{transform:rotate(-90deg);display:block}
 .ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:21px;font-variant-numeric:tabular-nums}
@@ -61,12 +78,21 @@ h1.ovt{margin:18px 0 6px;font-size:clamp(30px,7vw,46px)}
 .steps i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.1);transition:background .4s,box-shadow .4s}
 .steps i.on{background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
 .steps i.miss{background:rgba(248,113,113,.6)}
-.hud2{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.hud2{display:flex;justify-content:center;align-items:stretch;gap:8px;margin-top:10px}
+.homeBtn{font:inherit;font-weight:800;font-size:15px;padding:6px 12px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);white-space:nowrap}
+.homeBtn.confirm{border-color:var(--bad);color:var(--bad);background:rgba(150,40,40,.35)}
 
 /* question */
-.card{text-align:center;padding:12px 8px 0}
+.card{text-align:center;padding:10px 8px 0}
 .q{color:#c3c9ea;font-size:16px;text-shadow:0 2px 8px #000}
 .state{font-size:clamp(34px,9vw,58px);font-weight:900;margin-top:4px;text-shadow:0 0 26px rgba(110,231,255,.6),0 3px 10px #000;min-height:1.2em;line-height:1.1;animation:stateIn .5s both}
+#mapBox{margin:8px auto 0;max-width:440px;width:100%;background:rgba(8,10,24,.55);border:1px solid var(--line);border-radius:14px;padding:6px;backdrop-filter:blur(6px);animation:stateIn .5s both}
+#mapBox svg{display:block;width:100%;height:auto}
+.st{fill:rgba(167,139,250,.16);stroke:rgba(200,210,255,.3);stroke-width:1;transition:fill .3s}
+.st.hl{fill:#ffd27f;stroke:#fff;stroke-width:2}
+.st.ok{fill:#34d399;stroke:#fff;stroke-width:2}
+.st.no{fill:#f87171;stroke:#fff;stroke-width:2}
+.mk{fill:none;stroke:#ffd27f;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:mk 1.2s ease-out infinite}
 .talk{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;min-height:46px}
 .mascot{font-size:34px;display:inline-block;animation:idle 2s ease-in-out infinite}
 .mascot.happy{animation:happy .6s}
@@ -147,6 +173,7 @@ button:disabled{opacity:.45;cursor:default}
 @keyframes cdpop{0%{transform:scale(2.2);opacity:0}30%{transform:scale(1);opacity:1}100%{transform:scale(.8);opacity:0}}
 @keyframes combo{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}20%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-110%) scale(1);opacity:0}}
 @keyframes rise{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-70px)}}
+@keyframes mk{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
 </style>
 </head>
 <body>
@@ -156,9 +183,14 @@ button:disabled{opacity:.45;cursor:default}
 <div id="ui">
 
   <!-- MENU -->
-  <section class="screen on" id="menu">
+  <section class="screen scroll on" id="menu">
     <h1>CAPITAL LAUNCH</h1>
     <p class="sub">Learn all 50 state capitals.<br>Every right answer blasts your rocket higher. 🌙</p>
+    <div class="panel chBanner" id="chBanner" hidden>
+      <div class="chHead">🏁 <b>Challenge!</b> <span id="chText"></span></div>
+      <div class="lb" id="chBoard"></div>
+      <button class="btn warm" id="chAccept" style="width:100%;margin-top:10px">🏁 Accept challenge</button>
+    </div>
     <div class="panel">
       <div class="rankTop"><b id="mRank">🧑‍🚀 Cadet</b><span id="mDust">✨ 0</span></div>
       <div class="bar"><i id="mBar"></i></div>
@@ -167,11 +199,13 @@ button:disabled{opacity:.45;cursor:default}
     </div>
     <div class="modes" id="modes">
       <button class="mode" data-mode="classic">🚀 Classic<small>10 states</small></button>
-      <button class="mode" data-mode="endless">♾️ Endless<small>3 lives</small></button>
+      <button class="mode" data-mode="endless">♾️ Endless<small>3 lives · fly to Neptune</small></button>
       <button class="mode" data-mode="reverse">🔄 Reverse<small>capital → state</small></button>
+      <button class="mode" data-mode="map">🗺️ Map<small>find it on the map</small></button>
     </div>
     <div class="btns">
       <button class="btn" id="startBtn">🚀 Launch</button>
+      <button class="btn warm" id="chNewBtn">👥 Challenge friends</button>
       <button class="btn alt" id="menuPractice" hidden>📚 Practice last missed</button>
       <button class="btn ghost" id="hangarBtn">🛠 Hangar (rockets)</button>
     </div>
@@ -187,7 +221,7 @@ button:disabled{opacity:.45;cursor:default}
   <!-- GAME -->
   <section class="screen" id="game">
     <div class="hud">
-      <div class="stat"><small>Altitude</small><b id="alt">0 km</b></div>
+      <div class="stat"><small id="altLabel">Altitude</small><b id="alt">0 km</b></div>
       <div class="ring" id="ringWrap">
         <svg width="66" height="66" viewBox="0 0 66 66">
           <circle cx="33" cy="33" r="28" stroke="rgba(255,255,255,.12)" stroke-width="6" fill="none"/>
@@ -199,6 +233,7 @@ button:disabled{opacity:.45;cursor:default}
     </div>
     <div class="steps" id="steps"></div>
     <div class="hud2">
+      <button class="homeBtn" id="homeBtn" title="Leave the game">🏠</button>
       <div class="stat" style="text-align:center"><small>Streak</small><b id="streak">0</b></div>
       <div class="stat" style="text-align:center"><small>Question</small><b id="qnum">1/10</b></div>
       <div class="stat" style="text-align:center" id="livesStat" hidden><small>Lives</small><b id="lives">❤️❤️❤️</b></div>
@@ -207,6 +242,7 @@ button:disabled{opacity:.45;cursor:default}
     <div class="card">
       <div class="q" id="qLabel">What is the capital of</div>
       <div class="state" id="state"></div>
+      <div id="mapBox" hidden><svg id="mapSvg" viewBox="0 0 975 610" xmlns="http://www.w3.org/2000/svg"></svg></div>
       <div class="talk">
         <span class="mascot" id="mascot">🧑‍🚀</span>
         <div class="feed" id="feed"></div>
@@ -242,6 +278,15 @@ button:disabled{opacity:.45;cursor:default}
       <div class="rankLine"><span id="ovRank"></span><small id="ovNext"></small></div>
       <div class="bar"><i id="ovBar"></i></div>
     </div>
+    <div class="panel chBanner" id="chResult" style="margin-top:10px" hidden>
+      <div class="rvTitle">👥 Group challenge · <span id="chModeName"></span></div>
+      <div class="lb" id="chLb"></div>
+      <div class="nameRow">
+        <input id="nameIn" maxlength="16" placeholder="Your name" autocomplete="off">
+        <button class="mini" id="shareBtn" style="width:auto;background:linear-gradient(180deg,#fb923c,#e0592a)">📤 Share link</button>
+      </div>
+      <div class="shareMsg" id="shareMsg"></div>
+    </div>
     <div class="panel" id="reviewBox" style="margin-top:10px" hidden>
       <div class="rvTitle">📚 Study these</div>
       <div id="review"></div>
@@ -250,7 +295,7 @@ button:disabled{opacity:.45;cursor:default}
       <button class="btn" id="againBtn">🚀 Launch again</button>
       <button class="btn alt" id="practiceBtn" hidden>📚 Practice missed</button>
       <button class="btn ghost" id="hangarBtn2">🛠 Hangar</button>
-      <button class="btn ghost" id="menuBtn">Menu</button>
+      <button class="btn ghost" id="menuBtn">🏠 Menu</button>
     </div>
   </section>
 
@@ -259,11 +304,12 @@ button:disabled{opacity:.45;cursor:default}
     <h1 class="ovt">🛠 Hangar</h1>
     <p class="sub">Spend stardust on new rockets.<br>You have <b id="dustH">0</b> ✨</p>
     <div class="skins" id="skins"></div>
-    <div class="btns"><button class="btn ghost" id="hangarBack">Back</button></div>
+    <div class="btns"><button class="btn ghost" id="hangarBack">🏠 Back</button></div>
   </section>
 
 </div>
 
+<script src="map-data.js"></script>
 <script>
 const DATA = [
 ["Alabama","Montgomery"],["Alaska","Juneau"],["Arizona","Phoenix"],["Arkansas","Little Rock"],
@@ -282,8 +328,20 @@ const DATA = [
 ];
 const CAPS = DATA.map(d => d[1]);
 const STATES = DATA.map(d => d[0]);
-const TIME = 20, ROUND = 10, MOON_KM = 384400, KM_PER = 38440;
-const MILESTONES = ["🌙 PASSED THE MOON!", "🔴 MARS REACHED!", "🪐 JUPITER!", "💫 SATURN!", "🌌 DEEP SPACE!"];
+const TIME = 20, ROUND = 10, MOON_KM = 384400;
+const HAS_MAP = !!(window.US_MAP && window.US_MAP.s);
+const MODES = {
+  classic: { name: "Classic" }, endless: { name: "Endless" },
+  reverse: { name: "Reverse" }, map: { name: "Map" }
+};
+/* places to reach in Endless mode: one every 10 correct answers */
+const PLACES = [
+  { name: "Moon",    km: 384400,  combo: "🌙 PASSED THE MOON!",   badge: ["🌙", "Passed the Moon", 300] },
+  { name: "Mars",    km: 225e6,   combo: "🔴 MARS REACHED!",      badge: ["🔴", "Reached Mars", 600] },
+  { name: "Jupiter", km: 628e6,   combo: "🪐 JUPITER REACHED!",   badge: ["🪐", "Reached Jupiter", 1000] },
+  { name: "Saturn",  km: 1.2e9,   combo: "💫 SATURN REACHED!",    badge: ["💫", "Reached Saturn", 1500] },
+  { name: "Neptune", km: 4.3e9,   combo: "🔵 NEPTUNE REACHED!",   badge: ["🔵", "Reached Neptune", 2500] }
+];
 
 /* ---------- rockets you can unlock ---------- */
 const SKINS = {
@@ -296,7 +354,7 @@ const SKINS = {
 
 /* ---------- saved profile ---------- */
 const PKEY = "capital-launch-profile-v2";
-function defProfile(){ return { xp: 0, dust: 0, best: 0, skin: "classic", owned: ["classic"], games: 0, lastMissed: [], mode: "classic", stats: {} }; }
+function defProfile(){ return { xp: 0, dust: 0, best: 0, skin: "classic", owned: ["classic"], games: 0, lastMissed: [], mode: "classic", stats: {}, name: "" }; }
 function loadProfile(){
   try { const p = JSON.parse(localStorage.getItem(PKEY)); return Object.assign(defProfile(), p || {}); }
   catch(e){ return defProfile(); }
@@ -304,6 +362,7 @@ function loadProfile(){
 function saveProfile(){ try { localStorage.setItem(PKEY, JSON.stringify(profile)); } catch(e){} }
 let profile = loadProfile();
 if(!profile.stats) profile.stats = {};
+if(!MODES[profile.mode] || (profile.mode === "map" && !HAS_MAP)) profile.mode = "classic";
 
 const RANKS = [["Cadet",0],["Pilot",1000],["Navigator",3000],["Commander",6000],["Captain",10000],["Admiral",16000],["Space Legend",25000]];
 const RANK_ICONS = ["🧑‍🚀","✈️","🧭","🎖️","👨‍✈️","⭐","🌌"];
@@ -315,7 +374,7 @@ function rankInfo(xp){
            need: next ? next[1] - xp : 0, pct: next ? (xp - cur[1]) / (next[1] - cur[1]) : 1 };
 }
 
-/* ---------- weak spots: missed states get picked more often ---------- */
+/* ---------- weak spots ---------- */
 function statOf(state){ return profile.stats[state] || { c: 0, m: 0 }; }
 function record(state, ok){
   const s = profile.stats[state] || (profile.stats[state] = { c: 0, m: 0 });
@@ -327,6 +386,60 @@ function weightedOrder(list){
   return list.map(it => [Math.pow(Math.random(), 1 / weightOf(it[0])), it]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
 }
 function masteredCount(){ return STATES.filter(st => { const s = statOf(st); return s.c >= 2 && s.c > s.m; }).length; }
+
+/* ---------- challenge links: same questions for everyone, scores travel inside the link ---------- */
+function rng(seed){
+  let a = seed >>> 0;
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function seededShuffle(arr, seed){
+  const r = rng(seed), a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function encodeCh(o){
+  return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function decodeCh(s){
+  try {
+    s = s.replace(/-/g, "+").replace(/_/g, "/");
+    while(s.length % 4) s += "=";
+    const o = JSON.parse(decodeURIComponent(escape(atob(s))));
+    if(typeof o.s !== "number" || !MODES[o.m]) return null;
+    if(o.m === "map" && !HAS_MAP) o.m = "classic";
+    o.p = Array.isArray(o.p) ? o.p.filter(x => Array.isArray(x) && typeof x[0] === "string" && typeof x[1] === "number")
+      .slice(0, 30).map(x => [x[0].slice(0, 16), Math.max(0, Math.floor(x[1]))]) : [];
+    return { s: o.s >>> 0, m: o.m, p: o.p };
+  } catch(e){ return null; }
+}
+function chLink(o){ return location.href.split("#")[0] + "#ch=" + encodeCh(o); }
+let incoming = null, challenge = null;
+(function(){ const m = location.hash.match(/ch=([A-Za-z0-9_-]+)/); if(m) incoming = decodeCh(m[1]); })();
+
+function renderBoard(el, list, meName, provisional){
+  el.innerHTML = "";
+  const rows = list.map(x => [x[0], x[1], false]);
+  if(provisional) rows.push([provisional[0], provisional[1], true]);
+  rows.sort((a, b) => b[1] - a[1]);
+  if(!rows.length){
+    const d = document.createElement("div"); d.className = "hint"; d.style.textAlign = "left";
+    d.textContent = "No scores yet. Be the first!"; el.appendChild(d); return;
+  }
+  rows.forEach((r, i) => {
+    const row = document.createElement("div");
+    const me = r[2] || (meName && r[0].toLowerCase() === meName.toLowerCase());
+    row.className = "lbr" + (me ? " me" : "");
+    const a = document.createElement("span");
+    a.textContent = (["🥇","🥈","🥉"][i] || (i + 1) + ".") + " " + r[0];
+    const b = document.createElement("b"); b.textContent = r[1].toLocaleString();
+    row.append(a, b); el.appendChild(row);
+  });
+}
 
 /* ---------- text helpers ---------- */
 function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
@@ -351,7 +464,6 @@ function isCorrect(typed, answer){
   if(a === "") return false;
   return editDistance(a, b) <= Math.max(1, Math.floor(b.length / 4));
 }
-/* autocorrect: closest real names from the whole list, so it never gives away the answer */
 function getSuggestions(typed, pool){
   const n = squash(typed);
   if(n.length < 2) return [];
@@ -371,6 +483,11 @@ function getSuggestions(typed, pool){
   }
   scored.sort((a, b) => a[0] - b[0]);
   return scored.slice(0, 3).map(x => x[1]);
+}
+function fmtKm(km){
+  if(km >= 1e9) return (km / 1e9).toFixed(2) + "B km";
+  if(km >= 1e6) return (km / 1e6).toFixed(1) + "M km";
+  return Math.round(km).toLocaleString() + " km";
 }
 
 /* ---------- sound ---------- */
@@ -413,6 +530,7 @@ const stars = Array.from({length: 200}, () => ({x: Math.random(), y: Math.random
 const clouds = Array.from({length: 8}, () => newCloud(true));
 let particles = [], confetti = [], meteors = [];
 let climb = 0, climbShown = 0, thrust = 0, shake = 0, boost = 0, wobble = 0, meteorTimer = 0;
+let stageNow = 0, planetShow = 0, planetFor = 0;
 
 function newCloud(anywhere){ return { x: anywhere ? Math.random() * W : W + 160, y: H * (0.15 + Math.random() * 0.7), s: 0.7 + Math.random() * 1.0 }; }
 function padY(){
@@ -423,7 +541,12 @@ function padY(){
   return H - 150;
 }
 function topY(){ return Math.max(H * 0.16, 140); }
-function rocketXY(){ const py = padY(); return { x: W / 2, y: py - climbShown * Math.max(0, py - topY()) }; }
+function rocketXY(){
+  const py = padY();
+  /* on wide screens the menu rocket sits off to the side so it doesn't cover text */
+  const x = (!document.getElementById("game").classList.contains("on") && W > 900) ? W * 0.82 : W / 2;
+  return { x, y: py - climbShown * Math.max(0, py - topY()) };
+}
 
 function emit(x, y, n, colors, spd){
   for(let i = 0; i < n; i++){
@@ -457,30 +580,65 @@ function drawNebula(p){
   g.addColorStop(0, "rgba(110,231,255," + (a * 0.7) + ")"); g.addColorStop(1, "rgba(110,231,255,0)");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 }
-function drawMoon(p){
-  const a = Math.max(0, Math.min(1, (p - 0.25) / 0.5));
-  if(a <= 0) return;
-  const r = 28 + p * 60, x = W * 0.8, y = topY() - 40 + (1 - p) * 60;
-  ctx.globalAlpha = a;
-  ctx.shadowColor = "rgba(220,225,255,.6)"; ctx.shadowBlur = 40;
-  const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.2, x, y, r);
-  g.addColorStop(0, "#f2f4ff"); g.addColorStop(1, "#7d86a0");
+function ball(x, y, r, c0, c1, glow){
+  ctx.shadowColor = glow; ctx.shadowBlur = 40;
+  const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.15, x, y, r);
+  g.addColorStop(0, c0); g.addColorStop(1, c1);
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
   ctx.shadowBlur = 0;
-  ctx.fillStyle = "rgba(80,88,110,.45)";
-  [[-0.3,-0.2,0.22],[0.25,0.1,0.16],[-0.05,0.4,0.12],[0.4,-0.35,0.09]].forEach(([dx,dy,dr]) => {
-    ctx.beginPath(); ctx.arc(x + dx * r, y + dy * r, dr * r, 0, Math.PI * 2); ctx.fill();
-  });
+}
+function spots(x, y, r, color, list){
+  ctx.fillStyle = color;
+  list.forEach(([dx, dy, dr]) => { ctx.beginPath(); ctx.arc(x + dx * r, y + dy * r, dr * r, 0, Math.PI * 2); ctx.fill(); });
+}
+/* the destination in the top corner: Moon, then Mars, Jupiter, Saturn, Neptune in Endless */
+function drawDestination(p){
+  const x = W * 0.8;
+  if(stageNow === 0){
+    const a = Math.max(0, Math.min(1, (p - 0.25) / 0.5));
+    if(a <= 0) return;
+    const r = 28 + p * 60, y = topY() - 40 + (1 - p) * 60;
+    ctx.globalAlpha = a;
+    ball(x, y, r, "#f2f4ff", "#7d86a0", "rgba(220,225,255,.6)");
+    spots(x, y, r, "rgba(80,88,110,.45)", [[-0.3,-0.2,0.22],[0.25,0.1,0.16],[-0.05,0.4,0.12],[0.4,-0.35,0.09]]);
+    ctx.globalAlpha = 1;
+    return;
+  }
+  const kind = Math.min(stageNow, PLACES.length - 1);
+  const r = (30 + 55 * planetShow), y = topY() - 30;
+  ctx.globalAlpha = planetShow;
+  if(kind === 1){
+    ball(x, y, r, "#ffb08a", "#8a2b10", "rgba(255,120,80,.6)");
+    spots(x, y, r, "rgba(110,30,10,.4)", [[-0.25,0.1,0.25],[0.3,-0.25,0.14],[0.1,0.45,0.1]]);
+  } else if(kind === 2){
+    ball(x, y, r, "#f3dcb5", "#8d5a34", "rgba(240,200,150,.5)");
+    ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = "rgba(150,90,50,.45)";
+    [-0.55, -0.2, 0.15, 0.5].forEach((b, i) => ctx.fillRect(x - r, y + b * r, r * 2, r * (i % 2 ? 0.12 : 0.18)));
+    ctx.fillStyle = "rgba(190,70,40,.8)"; ctx.beginPath(); ctx.ellipse(x + r * 0.3, y + r * 0.3, r * 0.2, r * 0.11, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  } else if(kind === 3){
+    ctx.strokeStyle = "rgba(230,210,160,.55)"; ctx.lineWidth = r * 0.16;
+    ctx.beginPath(); ctx.ellipse(x, y, r * 1.9, r * 0.5, -0.35, Math.PI, Math.PI * 2); ctx.stroke();
+    ball(x, y, r, "#fbe9bd", "#a8834a", "rgba(250,230,170,.5)");
+    ctx.strokeStyle = "rgba(240,220,170,.8)";
+    ctx.beginPath(); ctx.ellipse(x, y, r * 1.9, r * 0.5, -0.35, 0, Math.PI); ctx.stroke();
+  } else {
+    ball(x, y, r, "#a9c8ff", "#1b2a7a", "rgba(100,150,255,.6)");
+    ctx.save(); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = "rgba(255,255,255,.12)"; ctx.fillRect(x - r, y - r * 0.2, r * 2, r * 0.12);
+    ctx.restore();
+  }
   ctx.globalAlpha = 1;
 }
 function drawPad(){
-  const y = padY() + 54;
-  ctx.fillStyle = "#262b45"; ctx.fillRect(W / 2 - 90, y, 180, 14);
-  ctx.fillStyle = "#3b4268"; ctx.fillRect(W / 2 - 60, y - 10, 120, 12);
-  ctx.fillStyle = "#6ee7ff"; ctx.fillRect(W / 2 - 80, y + 4, 8, 4); ctx.fillRect(W / 2 + 72, y + 4, 8, 4);
+  const y = padY() + 54, x = rocketXY().x;
+  ctx.fillStyle = "#262b45"; ctx.fillRect(x - 90, y, 180, 14);
+  ctx.fillStyle = "#3b4268"; ctx.fillRect(x - 60, y - 10, 120, 12);
+  ctx.fillStyle = "#6ee7ff"; ctx.fillRect(x - 80, y + 4, 8, 4); ctx.fillRect(x + 72, y + 4, 8, 4);
 }
 
-/* ---------- the rocket (drawn at the origin of any canvas) ---------- */
+/* ---------- the rocket ---------- */
 function bodyPath(g){
   g.beginPath();
   g.moveTo(0, -54);
@@ -500,7 +658,6 @@ function flameLayer(g, w, len, c0, c1){
   g.closePath(); g.fill();
 }
 function paintRocket(g, sk, fl){
-  /* layered flame: orange outside, yellow middle, blue-white core */
   if(fl > 0.05){
     const L = (28 + Math.random() * 16) * Math.min(1.3, 0.35 + fl);
     g.save(); g.globalCompositeOperation = "lighter";
@@ -509,27 +666,18 @@ function paintRocket(g, sk, fl){
     flameLayer(g, 4.5, L * 0.55, "rgba(225,240,255,1)", "rgba(120,180,255,0)");
     g.restore();
   }
-  /* engine nozzle */
   const nz = g.createLinearGradient(-11, 0, 11, 0);
   nz.addColorStop(0, "#2b2f3a"); nz.addColorStop(0.5, "#8b93a7"); nz.addColorStop(1, "#22252e");
   g.fillStyle = nz;
   g.beginPath(); g.moveTo(-8, 17); g.lineTo(8, 17); g.lineTo(11, 27); g.lineTo(-11, 27); g.closePath(); g.fill();
-
   if(sk.glow){ g.shadowColor = sk.glow; g.shadowBlur = 18; }
-  /* swept fins */
-  const fg = g.createLinearGradient(-30, 0, 30, 0);
-  fg.addColorStop(0, sk.fins); fg.addColorStop(0.5, sk.accent); fg.addColorStop(1, sk.fins);
   g.fillStyle = sk.fins;
   g.beginPath(); g.moveTo(-12, -2); g.quadraticCurveTo(-30, 8, -30, 28); g.lineTo(-20, 24); g.lineTo(-12, 18); g.closePath(); g.fill();
   g.beginPath(); g.moveTo(12, -2); g.quadraticCurveTo(30, 8, 30, 28); g.lineTo(20, 24); g.lineTo(12, 18); g.closePath(); g.fill();
-
-  /* metallic body */
   const bg = g.createLinearGradient(-15, 0, 15, 0);
   bg.addColorStop(0, sk.body[2]); bg.addColorStop(0.35, sk.body[1]); bg.addColorStop(0.6, sk.body[1]); bg.addColorStop(1, sk.body[0]);
   g.fillStyle = bg; bodyPath(g); g.fill();
   g.shadowBlur = 0;
-
-  /* details clipped to the body: nose cone, stripes, panel lines, shine */
   g.save(); bodyPath(g); g.clip();
   g.fillStyle = sk.nose; g.fillRect(-20, -60, 40, 26);
   g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(-20, -35, 40, 2);
@@ -542,19 +690,13 @@ function paintRocket(g, sk, fl){
   sh.addColorStop(0, "rgba(255,255,255,0)"); sh.addColorStop(0.5, "rgba(255,255,255,.35)"); sh.addColorStop(1, "rgba(255,255,255,0)");
   g.fillStyle = sh; g.fillRect(-12, -50, 10, 70);
   g.restore();
-
-  /* center fin */
   g.fillStyle = sk.fins; g.fillRect(-1.6, 6, 3.2, 20);
-
-  /* porthole with metal rim and glint */
   const wg = g.createRadialGradient(-2, -17, 1, 0, -14, 7);
   wg.addColorStop(0, "#ffffff"); wg.addColorStop(0.25, sk.win); wg.addColorStop(1, "#0b1230");
   g.fillStyle = wg; g.beginPath(); g.arc(0, -14, 6.5, 0, Math.PI * 2); g.fill();
   g.strokeStyle = "#c9d1e3"; g.lineWidth = 2.4; g.stroke();
   g.strokeStyle = "rgba(0,0,0,.35)"; g.lineWidth = 0.8; g.beginPath(); g.arc(0, -14, 8, 0, Math.PI * 2); g.stroke();
   g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.arc(-2.4, -16.4, 1.6, 0, Math.PI * 2); g.fill();
-
-  /* outline */
   g.strokeStyle = "rgba(0,0,0,.28)"; g.lineWidth = 1; bodyPath(g); g.stroke();
 }
 
@@ -562,28 +704,32 @@ let last = performance.now();
 function frame(t){
   const dt = Math.min(0.05, (t - last) / 1000); last = t;
   const p = climbShown;
-  const top = mix("#0d1438", "#000000", Math.min(1, p * 1.15));
-  const bot = mix("#2a2363", "#05060f", Math.min(1, p * 1.05));
+  const pSky = stageNow >= 1 ? 1 : p;
+  const top = mix("#0d1438", "#000000", Math.min(1, pSky * 1.15));
+  const bot = mix("#2a2363", "#05060f", Math.min(1, pSky * 1.05));
   const grad = ctx.createLinearGradient(0, 0, 0, H);
   grad.addColorStop(0, top); grad.addColorStop(1, bot);
   ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "rgba(0,0,8," + Math.min(0.85, p * 0.9).toFixed(3) + ")"; ctx.fillRect(0, 0, W, H);
-  drawNebula(p);
+  ctx.fillStyle = "rgba(0,0,8," + Math.min(0.85, pSky * 0.9).toFixed(3) + ")"; ctx.fillRect(0, 0, W, H);
+  drawNebula(pSky);
 
   boost *= Math.pow(0.02, dt);
-  const speed = 0.3 + boost * 3 + p * 1.2;
+  const speed = 0.3 + boost * 3 + pSky * 1.2;
   ctx.fillStyle = "#ffffff";
   for(const s of stars){
     s.y += speed * s.z * dt * 60 / H;
     if(s.y > 1){ s.y -= 1; s.x = Math.random(); }
     const tw = 0.7 + 0.3 * Math.sin(t / 400 + s.tw);
-    ctx.globalAlpha = Math.min(1, (0.25 + s.z * 0.75) * (0.45 + p) * tw);
+    ctx.globalAlpha = Math.min(1, (0.25 + s.z * 0.75) * (0.45 + pSky) * tw);
     ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.z * 1.9, 0, Math.PI * 2); ctx.fill();
   }
   ctx.globalAlpha = 1;
-  drawMoon(p);
 
-  const cloudAlpha = Math.max(0, 1 - p * 1.6);
+  if(planetFor !== stageNow){ planetFor = stageNow; planetShow = 0; }
+  planetShow = Math.min(1, planetShow + dt * 0.8);
+  drawDestination(p);
+
+  const cloudAlpha = Math.max(0, 1 - pSky * 1.6);
   for(let i = 0; i < clouds.length; i++){
     const c = clouds[i];
     c.x -= (0.25 + boost * 2.2 + thrust * 1.2) * c.s * dt * 60;
@@ -605,7 +751,7 @@ function frame(t){
   ctx.globalAlpha = 1;
   meteors = meteors.filter(m => m.life > 0);
 
-  ctx.globalAlpha = Math.max(0, 1 - p * 3); drawPad(); ctx.globalAlpha = 1;
+  ctx.globalAlpha = Math.max(0, 1 - pSky * 3); drawPad(); ctx.globalAlpha = 1;
 
   climbShown += (climb - climbShown) * Math.min(1, dt * 2.5);
   thrust = Math.max(0, thrust - dt * 0.9);
@@ -646,11 +792,46 @@ function frame(t){
 }
 requestAnimationFrame(frame);
 
+/* ---------- US map for Map mode ---------- */
+const SVGNS = "http://www.w3.org/2000/svg";
+const mapEls = {};
+let mapMarker = null;
+function buildMap(){
+  if(!HAS_MAP) return;
+  const svg = document.getElementById("mapSvg");
+  DATA.forEach(([st]) => {
+    const info = US_MAP.s[st];
+    if(!info) return;
+    const p = document.createElementNS(SVGNS, "path");
+    p.setAttribute("d", info.d); p.setAttribute("class", "st");
+    svg.appendChild(p); mapEls[st] = p;
+  });
+  mapMarker = document.createElementNS(SVGNS, "circle");
+  mapMarker.setAttribute("class", "mk"); mapMarker.setAttribute("r", "22");
+  svg.appendChild(mapMarker);
+}
+function showMapFor(st, result){
+  Object.values(mapEls).forEach(el => el.setAttribute("class", "st"));
+  const el = mapEls[st];
+  if(!el) return;
+  el.setAttribute("class", "st " + (result === true ? "ok" : result === false ? "no" : "hl"));
+  el.parentNode.insertBefore(el, mapMarker);
+  const info = US_MAP.s[st];
+  const small = info.a < 3000;
+  mapMarker.style.display = small && result === undefined ? "" : "none";
+  mapMarker.setAttribute("cx", info.c[0]); mapMarker.setAttribute("cy", info.c[1]);
+}
+buildMap();
+if(!HAS_MAP) document.querySelector('[data-mode="map"]').disabled = true;
+
 /* ---------- screens ---------- */
 let gameToken = 0, tickId = null;
 function show(id){
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
-  if(id !== "game"){ clearInterval(tickId); gameToken++; }
+  if(id !== "game"){
+    clearInterval(tickId); gameToken++;
+    const cd = document.getElementById("cd"); cd.classList.remove("on"); cd.innerHTML = "";
+  }
   if(id === "menu") renderMenu();
   if(id === "hangar") renderHangar();
 }
@@ -664,6 +845,15 @@ function renderMenu(){
   document.getElementById("bestLine").textContent = "Best score: " + profile.best.toLocaleString();
   document.getElementById("menuPractice").hidden = !(profile.lastMissed && profile.lastMissed.length);
   document.querySelectorAll(".mode").forEach(b => b.classList.toggle("on", b.dataset.mode === profile.mode));
+  const banner = document.getElementById("chBanner");
+  banner.hidden = !incoming;
+  if(incoming){
+    const top = incoming.p.slice().sort((a, b) => b[1] - a[1])[0];
+    document.getElementById("chText").textContent = top
+      ? top[0] + " scored " + top[1].toLocaleString() + " in " + MODES[incoming.m].name + " mode. Can you beat it?"
+      : "A friend challenged you to " + MODES[incoming.m].name + " mode.";
+    renderBoard(document.getElementById("chBoard"), incoming.p, profile.name);
+  }
   const bar = document.getElementById("mBar");
   bar.style.width = "0%";
   requestAnimationFrame(() => requestAnimationFrame(() => { bar.style.width = (r.pct * 100) + "%"; }));
@@ -742,8 +932,8 @@ function countUp(el, to, ms, sign){
 
 /* ---------- game state ---------- */
 let qs = [], qi = 0, NQ = ROUND, score = 0, streak = 0, bestStreak = 0, correct = 0, hintsUsed = 0, fastest = 99;
-let missed = [], results = [], bd = {};
-let endless = false, reverse = false, lives = 3, boosts = 0;
+let missed = [], results = [], bd = {}, lastScore = 0;
+let modeNow = "classic", endless = false, reverse = false, mapMode = false, lives = 3, boosts = 0;
 let qStart = 0, locked = true, lastSec = null, usedHint = false;
 let sugg = [], suggIdx = 0;
 const input = document.getElementById("typed");
@@ -753,6 +943,7 @@ const boostBtn = document.getElementById("boostBtn");
 const skipBtn = document.getElementById("skipBtn");
 const hintLine = document.getElementById("hintLine");
 const slabel = document.getElementById("slabel");
+const homeBtn = document.getElementById("homeBtn");
 
 function promptOf(it){ return reverse ? it[1] : it[0]; }
 function answerOf(it){ return reverse ? it[0] : it[1]; }
@@ -767,9 +958,21 @@ function buildSteps(){
   if(endless) return;
   for(let i = 0; i < NQ; i++){ box.appendChild(document.createElement("i")); }
 }
+function endlessKm(){
+  const stage = Math.floor(correct / 10), frac = (correct % 10) / 10;
+  if(stage >= PLACES.length) return PLACES[PLACES.length - 1].km + (correct - PLACES.length * 10) * 1e8;
+  const from = stage === 0 ? 0 : PLACES[stage - 1].km, to = PLACES[stage].km;
+  return from + (to - from) * frac;
+}
 function updateHud(){
-  const km = endless ? correct * KM_PER : Math.round(correct / NQ * MOON_KM);
-  document.getElementById("alt").textContent = km.toLocaleString() + " km";
+  if(endless){
+    const stage = Math.floor(correct / 10);
+    document.getElementById("altLabel").textContent = stage < PLACES.length ? "Next: " + PLACES[stage].name : "Deep space";
+    document.getElementById("alt").textContent = fmtKm(endlessKm());
+  } else {
+    document.getElementById("altLabel").textContent = "Altitude";
+    document.getElementById("alt").textContent = fmtKm(correct / NQ * MOON_KM);
+  }
   document.getElementById("score").textContent = score.toLocaleString();
   document.getElementById("streak").textContent = streak >= 2 ? streak + " 🔥" : streak;
   document.getElementById("qnum").textContent = endless ? "#" + (qi + 1) : Math.min(qi + 1, NQ) + "/" + NQ;
@@ -781,6 +984,11 @@ function updateHud(){
       el.classList.toggle("miss", results[i] === false);
     });
   }
+}
+function setClimb(){
+  if(!endless){ climb = NQ ? correct / NQ : 0; stageNow = 0; return; }
+  stageNow = Math.floor(correct / 10);
+  climb = stageNow === 0 ? correct / 10 : 0.5 + 0.5 * ((correct % 10) / 10);
 }
 
 /* autocorrect chips */
@@ -813,23 +1021,35 @@ function handleEnter(){
   else answer(input.value);
 }
 
-function startGame(list){
+/* list = practice list (optional), ch = challenge (optional) */
+function startGame(list, ch){
   audioOn();
   gameToken++;
   const token = gameToken;
   clearInterval(tickId);
+  resetHome();
   const practice = !!(list && list.length);
-  reverse = profile.mode === "reverse";
-  endless = profile.mode === "endless" && !practice;
-  qs = practice ? shuffle(list) : endless ? weightedOrder(DATA) : weightedOrder(DATA).slice(0, ROUND);
+  challenge = ch ? { s: ch.s, m: ch.m, p: ch.p.slice() } : null;
+  modeNow = challenge ? challenge.m : profile.mode;
+  if(modeNow === "map" && !HAS_MAP) modeNow = "classic";
+  reverse = modeNow === "reverse";
+  mapMode = modeNow === "map";
+  endless = modeNow === "endless" && !practice;
+  if(challenge) qs = endless ? seededShuffle(DATA, challenge.s) : seededShuffle(DATA, challenge.s).slice(0, ROUND);
+  else qs = practice ? shuffle(list) : endless ? weightedOrder(DATA) : weightedOrder(DATA).slice(0, ROUND);
   NQ = endless ? 0 : qs.length;
   qi = 0; score = 0; streak = 0; bestStreak = 0; correct = 0; hintsUsed = 0; fastest = 99;
   missed = []; results = []; bd = { correct: 0, speed: 0, streak: 0, penalty: 0 };
   lives = 3; boosts = 0;
-  climb = 0; thrust = 0; boost = 0; usedHint = false;
+  thrust = 0; boost = 0; usedHint = false;
+  setClimb();
   show("game");
   document.getElementById("livesStat").hidden = !endless;
-  document.getElementById("qLabel").textContent = reverse ? "Which state has the capital" : "What is the capital of";
+  document.getElementById("qLabel").textContent = mapMode ? "What's the capital of the glowing state?" : reverse ? "Which state has the capital" : "What is the capital of";
+  document.getElementById("state").hidden = mapMode;
+  document.getElementById("mapBox").hidden = !mapMode;
+  if(mapMode) Object.values(mapEls).forEach(el => el.setAttribute("class", "st"));
+  if(mapMarker) mapMarker.style.display = "none";
   input.placeholder = reverse ? "Type the state…" : "Type the capital…";
   buildSteps(); updateHud(); setFeed(""); setMascot("🧑‍🚀");
   document.getElementById("state").textContent = "";
@@ -856,11 +1076,19 @@ function startGame(list){
 function nextQ(){
   if(!endless && qi >= NQ) return finish();
   if(endless && lives <= 0) return finish();
-  if(endless && qi >= qs.length) qs = qs.concat(weightedOrder(DATA));
+  if(endless && qi >= qs.length){
+    qs = qs.concat(challenge ? seededShuffle(DATA, challenge.s + qs.length) : weightedOrder(DATA));
+  }
   const it = qs[qi];
-  const st = document.getElementById("state");
-  st.textContent = promptOf(it);
-  st.style.animation = "none"; void st.offsetWidth; st.style.animation = "";
+  if(mapMode){
+    showMapFor(it[0]);
+    const mb = document.getElementById("mapBox");
+    mb.style.animation = "none"; void mb.offsetWidth; mb.style.animation = "";
+  } else {
+    const st = document.getElementById("state");
+    st.textContent = promptOf(it);
+    st.style.animation = "none"; void st.offsetWidth; st.style.animation = "";
+  }
   usedHint = false; hintLine.textContent = ""; hintBtn.textContent = "💡 Hint";
   input.value = ""; input.className = "";
   clearSuggest();
@@ -908,6 +1136,7 @@ function answer(typed){
   record(it[0], ok);
   const lp = rocketXY();
   const token = gameToken;
+  if(mapMode) showMapFor(it[0], ok);
 
   if(ok){
     const used = (performance.now() - qStart) / 1000;
@@ -921,13 +1150,13 @@ function answer(typed){
     const pts = base + spd + stk;
     bd.correct += base; bd.speed += spd; bd.streak += stk;
     score += pts;
-    climb = endless ? Math.min(1, correct / 10) : correct / NQ;
+    setClimb();
     thrust = 1.2; boost = 1; wobble = 0;
     input.value = ans; input.className = "right";
     flash();
     emit(lp.x, lp.y, 70, ["#6ee7ff", "#ffd27f", "#ffffff", "#34d399", "#a78bfa"], 10);
     floatText("+" + pts, input);
-    setFeed("Yes! " + promptOf(it) + " → " + ans + " · +" + base + " answer, +" + spd + " speed" + (stk ? ", +" + stk + " streak" : ""));
+    setFeed("Yes! " + (mapMode ? it[0] : promptOf(it)) + " → " + ans + " · +" + base + " answer, +" + spd + " speed" + (stk ? ", +" + stk + " streak" : ""));
     setMascot(streak >= 3 ? "🤩" : "😎", "happy");
     beep(660, 0.12, "triangle", 0.15);
     setTimeout(() => beep(880, 0.12, "triangle", 0.15), 110);
@@ -936,7 +1165,8 @@ function answer(typed){
     if(used < 3) showCombo("⚡ LIGHTNING FAST!");
     if(streak % 5 === 0 && boosts < 3){ boosts++; showCombo("⏱ TIME BOOST EARNED!"); }
     if(endless && correct % 10 === 0){
-      showCombo(MILESTONES[Math.min(MILESTONES.length - 1, correct / 10 - 1)]);
+      const pl = PLACES[correct / 10 - 1];
+      showCombo(pl ? pl.combo : "🌌 DEEP SPACE!");
       spawnConfetti(120);
     }
   } else {
@@ -958,7 +1188,8 @@ function answer(typed){
         if(other && other[0] !== it[0]) extra = " (" + other[1] + " is the capital of " + other[0] + ")";
       }
     }
-    setFeed((typed === null ? "Out of time! " : "Not quite. ") + "Answer: " + ans + extra);
+    const lead = typed === null ? "Out of time! " : "Not quite. ";
+    setFeed(lead + (mapMode ? "That's " + it[0] + ". Capital: " + ans : "Answer: " + ans) + extra);
     setMascot(typed === null ? "😵" : "😬", "sad");
     beep(200, 0.35, "sawtooth", 0.12);
     loseLife();
@@ -978,8 +1209,9 @@ function skip(){
   record(it[0], false);
   streak = 0; results[qi] = false; missed.push(it);
   setControls(false);
+  if(mapMode) showMapFor(it[0], false);
   input.value = ans;
-  setFeed("Skipped. Answer: " + ans);
+  setFeed("Skipped. " + (mapMode ? it[0] + "'s capital is " + ans : "Answer: " + ans));
   setMascot("🤔", "sad");
   beep(400, 0.2, "triangle", 0.1);
   loseLife();
@@ -991,8 +1223,9 @@ function skip(){
 function useHint(){
   if(locked || usedHint) return;
   usedHint = true; hintsUsed++;
-  const ans = answerOf(qs[qi]);
-  hintLine.textContent = ans.split(" ").map(w => w[0] + "_".repeat(w.length - 1)).join("   ");
+  const it = qs[qi], ans = answerOf(it);
+  const pattern = ans.split(" ").map(w => w[0] + "_".repeat(w.length - 1)).join("   ");
+  hintLine.textContent = mapMode ? it[0] + " · " + pattern : pattern;
   hintBtn.disabled = true; hintBtn.textContent = "Hint used";
   beep(520, 0.1, "triangle", 0.1);
   input.focus();
@@ -1009,6 +1242,22 @@ function useBoost(){
   input.focus();
 }
 
+/* home button: tap once to arm, again to leave */
+let homeArmed = false, homeT = null;
+function resetHome(){ homeArmed = false; clearTimeout(homeT); homeBtn.textContent = "🏠"; homeBtn.classList.remove("confirm"); }
+homeBtn.onclick = () => {
+  if(!homeArmed){
+    homeArmed = true; homeBtn.textContent = "🏠 Quit?"; homeBtn.classList.add("confirm");
+    clearTimeout(homeT); homeT = setTimeout(resetHome, 2500);
+    return;
+  }
+  resetHome();
+  locked = true; clearInterval(tickId);
+  climb = 0; stageNow = 0; thrust = 0;
+  challenge = null;
+  show("menu");
+};
+
 /* ---------- end of mission ---------- */
 function finish(){
   clearInterval(tickId);
@@ -1016,14 +1265,18 @@ function finish(){
   const asked = endless ? qi : NQ;
   const badges = [];
   if(!endless && correct === NQ && NQ >= 5) badges.push(["🌙", "Perfect Mission", 500]);
-  if(endless && correct >= 20) badges.push(["🔴", "Reached Mars (20+)", 600]);
-  else if(endless && correct >= 10) badges.push(["🌙", "Passed the Moon (10+)", 300]);
+  if(endless){
+    const reached = Math.min(PLACES.length, Math.floor(correct / 10));
+    if(reached > 0) badges.push(PLACES[reached - 1].badge);
+  }
   if(hintsUsed === 0 && correct >= Math.max(5, Math.ceil(asked * 0.7))) badges.push(["🧠", "No Hints Needed", 200]);
   if(bestStreak >= 5) badges.push(["🔥", "On Fire (5+ streak)", 150]);
   if(fastest < 3) badges.push(["⚡", "Speed Demon (under 3s)", 100]);
   if(reverse && correct >= 7) badges.push(["🔄", "Reverse Master", 150]);
+  if(mapMode && correct >= 7) badges.push(["🗺️", "Map Master", 150]);
   const bonus = badges.reduce((s, b) => s + b[2], 0);
   score += bonus;
+  lastScore = score;
 
   const oldRank = rankInfo(profile.xp);
   const oldBest = profile.best;
@@ -1034,8 +1287,9 @@ function finish(){
   const newRank = rankInfo(profile.xp);
 
   const ratio = asked ? correct / asked : 0;
+  const stage = Math.floor(correct / 10);
   document.getElementById("overTitle").textContent = endless
-    ? (correct >= 20 ? "🔴 Mars mission!" : correct >= 10 ? "🌙 Past the Moon!" : "🚀 " + correct + " states flown")
+    ? (stage >= 1 ? PLACES[Math.min(stage, PLACES.length) - 1].badge[0] + " Reached " + PLACES[Math.min(stage, PLACES.length) - 1].name + "!" : "🚀 " + correct + " states flown")
     : (ratio === 1 ? "🌙 Moon landing!" : ratio >= 0.7 ? "Almost to the Moon!" : ratio >= 0.4 ? "Orbit reached!" : "Back to Earth");
   document.getElementById("newBest").hidden = !(score > oldBest && score > 0);
 
@@ -1052,6 +1306,16 @@ function finish(){
   document.getElementById("overScore").textContent = "0";
   const rw = document.getElementById("rewards");
   rw.style.opacity = 0;
+
+  /* group challenge leaderboard */
+  const chBox = document.getElementById("chResult");
+  chBox.hidden = !challenge;
+  document.getElementById("shareMsg").textContent = "";
+  if(challenge){
+    document.getElementById("chModeName").textContent = MODES[challenge.m].name;
+    document.getElementById("nameIn").value = profile.name || "";
+    renderBoard(document.getElementById("chLb"), challenge.p, null, ["You", score]);
+  }
 
   const review = document.getElementById("review");
   review.innerHTML = "";
@@ -1110,6 +1374,42 @@ function finish(){
   }, afterRows + 1100);
 }
 
+/* share the group challenge: adds your score to the link, then shares or copies it */
+async function shareChallenge(){
+  if(!challenge) return;
+  const name = (document.getElementById("nameIn").value.trim() || "Player").slice(0, 16);
+  profile.name = name; saveProfile();
+  const prev = challenge.p.find(x => x[0].toLowerCase() === name.toLowerCase());
+  const best = Math.max(lastScore, prev ? prev[1] : 0);
+  const list = challenge.p.filter(x => x[0].toLowerCase() !== name.toLowerCase());
+  list.push([name, best]);
+  list.sort((a, b) => b[1] - a[1]);
+  challenge.p = list.slice(0, 30);
+  incoming = { s: challenge.s, m: challenge.m, p: challenge.p.slice() };
+  const code = encodeCh(incoming);
+  const link = chLink(incoming);
+  try { history.replaceState(null, "", "#ch=" + code); } catch(e){}
+  renderBoard(document.getElementById("chLb"), challenge.p, name);
+  const text = "🚀 Capital Launch challenge (" + MODES[challenge.m].name + " mode): " + name + " scored " + best.toLocaleString() + ". Can you beat it?";
+  const msg = document.getElementById("shareMsg");
+  let done = false;
+  if(navigator.share){
+    try { await navigator.share({ title: "Capital Launch challenge", text, url: link }); done = true; msg.textContent = "✅ Shared! Everyone who plays adds their score to the board."; }
+    catch(e){}
+  }
+  if(!done){
+    try { await navigator.clipboard.writeText(text + " " + link); msg.textContent = "✅ Link copied! Paste it in your group chat."; done = true; }
+    catch(e){}
+  }
+  if(!done){
+    msg.textContent = "Copy this link and send it to your group:";
+    let box = document.getElementById("linkBox");
+    if(!box){ box = document.createElement("input"); box.id = "linkBox"; box.readOnly = true; msg.after(box); }
+    box.value = link; box.focus(); box.select();
+  }
+  beep(880, 0.12, "triangle", 0.12);
+}
+
 /* ---------- inputs and buttons ---------- */
 input.addEventListener("input", () => {
   if(locked) return;
@@ -1125,14 +1425,19 @@ submitBtn.onclick = handleEnter;
 hintBtn.onclick = useHint;
 boostBtn.onclick = useBoost;
 skipBtn.onclick = skip;
+document.getElementById("shareBtn").onclick = shareChallenge;
+document.getElementById("nameIn").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); shareChallenge(); } });
 document.querySelectorAll(".mode").forEach(b => b.onclick = () => {
+  if(b.disabled) return;
   audioOn(); profile.mode = b.dataset.mode; saveProfile(); renderMenu(); beep(700, 0.08, "triangle", 0.1);
 });
 document.getElementById("startBtn").onclick = () => startGame();
+document.getElementById("chNewBtn").onclick = () => startGame(null, { s: Math.floor(Math.random() * 4294967295), m: profile.mode, p: [] });
+document.getElementById("chAccept").onclick = () => { if(incoming) startGame(null, incoming); };
 document.getElementById("againBtn").onclick = () => startGame();
 document.getElementById("practiceBtn").onclick = () => startGame(profile.lastMissed.slice());
 document.getElementById("menuPractice").onclick = () => startGame(profile.lastMissed.slice());
-document.getElementById("menuBtn").onclick = () => show("menu");
+document.getElementById("menuBtn").onclick = () => { climb = 0; stageNow = 0; show("menu"); };
 document.getElementById("hangarBtn").onclick = () => show("hangar");
 document.getElementById("hangarBtn2").onclick = () => show("hangar");
 document.getElementById("hangarBack").onclick = () => show("menu");
