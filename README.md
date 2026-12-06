@@ -9,6 +9,7 @@ Type the capital of each state before the 20-second timer runs out. Every correc
 ## Features
 
 - **Four modes:** Classic (10 states), Endless (keep going until you lose 3 lives), Reverse (see the capital, type the state), and Map (a state glows on a US map and you name its capital).
+- **Speed Run:** start with a 60-second clock and answer as many capitals as you can. Each right answer adds 3 seconds and each wrong answer takes 2 away.
 - **New places:** in Endless, every 10 correct answers takes you to a new destination: the Moon, Mars, Jupiter, Saturn, then Neptune.
 - **Group challenges:** tap "Challenge friends" to play a round, then share the link. Everyone who opens it gets the same states, and each player's score is added to the leaderboard inside the link.
 - **Home button:** leave a game at any time (tap twice to confirm).
