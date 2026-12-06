@@ -6,7 +6,7 @@
 <title>Capital Launch</title>
 <style>
 :root{
-  --ink:#e9ecff; --muted:#9aa3c7; --panel:rgba(8,10,24,.74); --line:rgba(160,170,255,.16);
+  --ink:#e9ecff; --muted:#9aa3c7; --panel:rgba(8,10,24,.74); --line:rgba(160,170,255,.16); --field:rgba(6,8,20,.88);
   --cyan:#6ee7ff; --violet:#a78bfa; --pink:#f472b6; --gold:#ffd27f; --good:#34d399; --bad:#f87171;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -61,8 +61,23 @@ h1.ovt{margin:18px 0 6px;font-size:clamp(30px,7vw,46px)}
 .lbr b{font-variant-numeric:tabular-nums;color:var(--gold)}
 .lbr.me{color:var(--cyan);font-weight:800}
 .nameRow{display:flex;gap:8px;margin-top:10px}
-#nameIn{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(6,8,20,.9);color:#fff;outline:none}
-#nameIn:focus{border-color:var(--cyan)}
+#nameIn,#mpName{flex:1;min-width:0;font:inherit;font-size:16px;font-weight:700;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);outline:none}
+#nameIn:focus,#mpName:focus{border-color:var(--cyan)}
+#mpName{width:100%}
+
+/* theme switch and lobby */
+#themeBtn{position:fixed;top:12px;right:12px;z-index:7;font:inherit;font-size:20px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.sec{font-weight:900;margin:0 0 8px}
+.screen > h1{padding:0 44px}
+body.ingame #themeBtn{display:none}
+.code{font-size:clamp(40px,12vw,64px);font-weight:900;letter-spacing:10px;text-align:center;color:var(--gold);font-variant-numeric:tabular-nums;margin:4px 0}
+.codeIn{flex:1;min-width:0;font:inherit;font-size:24px;font-weight:900;letter-spacing:8px;text-transform:uppercase;text-align:center;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--field);color:var(--ink);outline:none}
+.codeIn:focus{border-color:var(--cyan)}
+.lmodes{grid-template-columns:repeat(3,1fr);margin-top:0}
+.lobbyMsg{min-height:22px;text-align:center;font-size:14px;font-weight:700;color:var(--gold);margin-top:10px}
+.mpStrip{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:13px;font-weight:700;margin-top:8px}
+.mpStrip span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px;backdrop-filter:blur(8px)}
+.mpStrip span.me{border-color:var(--cyan);color:var(--cyan)}
 .shareMsg{margin-top:8px;font-size:13px;color:var(--good);min-height:18px;word-break:break-all}
 #linkBox{width:100%;margin-top:6px;font:inherit;font-size:12px;padding:8px;border-radius:8px;border:1px solid var(--line);background:rgba(6,8,20,.9);color:#c3c9ea}
 
@@ -175,12 +190,33 @@ button:disabled{opacity:.45;cursor:default}
 @keyframes combo{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}20%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-110%) scale(1);opacity:0}}
 @keyframes rise{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-70px)}}
 @keyframes mk{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
+
+/* light (bright) mode */
+body.light{--ink:#18213d;--muted:#4f5a7a;--panel:rgba(255,255,255,.8);--line:rgba(40,60,130,.2);--field:rgba(255,255,255,.94);--gold:#b45309;--cyan:#0e7490}
+body.light .sub,body.light .q,body.light .mastery,body.light .slabel,body.light .hintline{color:var(--ink);text-shadow:none}
+body.light .hint{color:var(--muted);text-shadow:none}
+body.light .feed{color:#92400e;text-shadow:none}
+body.light .state{color:#141c38;text-shadow:0 2px 0 rgba(255,255,255,.7)}
+body.light h1{filter:none;background:linear-gradient(90deg,#0e7490,#6d28d9,#db2777);-webkit-background-clip:text;background-clip:text}
+body.light #typed{background:var(--field);color:var(--ink)}
+body.light #typed::placeholder{color:#8a93b5}
+body.light #typed.right,body.light #typed.wrong{color:#fff}
+body.light .chip{background:rgba(255,255,255,.92);color:var(--ink)}
+body.light .chip.on{background:rgba(14,116,144,.14);color:var(--ink)}
+body.light .btn.ghost,body.light #skipBtn{background:#e8ecfa;color:#18213d;box-shadow:0 6px 0 #b6c0e0}
+body.light .st{fill:rgba(80,100,200,.14);stroke:rgba(40,60,130,.35)}
+body.light #mapBox{background:rgba(255,255,255,.72)}
+body.light #cd{color:#18213d;text-shadow:0 0 24px #fff}
+body.light .combo{color:#d97706;text-shadow:0 2px 0 #fff,0 0 14px #fff}
+body.light .float{text-shadow:0 1px 0 #fff}
+body.light .newbest{color:#b45309}
 </style>
 </head>
 <body>
 <canvas id="space"></canvas>
 <div id="flash"></div>
 <div id="cd"></div>
+<button id="themeBtn" title="Switch light / dark mode">☀️</button>
 <div id="ui">
 
   <!-- MENU -->
@@ -207,7 +243,7 @@ button:disabled{opacity:.45;cursor:default}
     </div>
     <div class="btns">
       <button class="btn" id="startBtn">🚀 Launch</button>
-      <button class="btn warm" id="chNewBtn">👥 Challenge friends</button>
+      <button class="btn warm" id="chNewBtn">👥 Play with friends</button>
       <button class="btn alt" id="menuPractice" hidden>📚 Practice last missed</button>
       <button class="btn ghost" id="hangarBtn">🛠 Hangar (rockets)</button>
     </div>
@@ -242,6 +278,7 @@ button:disabled{opacity:.45;cursor:default}
       <div class="stat" style="text-align:center" id="livesStat" hidden><small>Lives</small><b id="lives">❤️❤️❤️</b></div>
     </div>
 
+    <div class="mpStrip" id="mpStrip" hidden></div>
     <div class="card">
       <div class="q" id="qLabel">What is the capital of</div>
       <div class="state" id="state"></div>
@@ -290,6 +327,11 @@ button:disabled{opacity:.45;cursor:default}
       </div>
       <div class="shareMsg" id="shareMsg"></div>
     </div>
+    <div class="panel chBanner" id="mpResult" style="margin-top:10px" hidden>
+      <div class="rvTitle">👥 Lobby <span id="mpResCode"></span> · live scores</div>
+      <div class="lb" id="mpBoard"></div>
+      <button class="btn warm" id="backLobbyBtn" style="width:100%;margin-top:10px">👥 Back to lobby</button>
+    </div>
     <div class="panel" id="reviewBox" style="margin-top:10px" hidden>
       <div class="rvTitle">📚 Study these</div>
       <div id="review"></div>
@@ -302,6 +344,54 @@ button:disabled{opacity:.45;cursor:default}
     </div>
   </section>
 
+  <!-- LOBBY -->
+  <section class="screen scroll" id="lobby">
+    <h1 class="ovt">👥 Play with friends</h1>
+    <div id="lbStart">
+      <div class="panel">
+        <div class="sec">Your name</div>
+        <input id="mpName" maxlength="16" placeholder="Your name" autocomplete="off">
+      </div>
+      <div class="btns"><button class="btn warm" id="createBtn">➕ Create a lobby</button></div>
+      <div class="panel" style="margin-top:14px">
+        <div class="sec">Got a code? Join a friend's lobby</div>
+        <div class="nameRow">
+          <input id="codeIn" class="codeIn" maxlength="5" placeholder="CODE" autocomplete="off" autocapitalize="characters" spellcheck="false">
+          <button class="btn" id="joinBtn" style="padding:12px 20px">Join</button>
+        </div>
+      </div>
+    </div>
+    <div id="lbRoom" hidden>
+      <div class="panel" style="text-align:center">
+        <div class="sec">Lobby code</div>
+        <div class="code" id="roomCode">-----</div>
+        <div class="hint">Friends tap "Play with friends" and type this code under Join.</div>
+        <button class="mini" id="copyCode" style="width:auto;margin-top:8px">📋 Copy code</button>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <div class="sec">Mode <span class="hint" id="modeWho"></span></div>
+        <div class="modes lmodes" id="lmodes">
+          <button class="mode" data-lmode="classic">🚀 Classic</button>
+          <button class="mode" data-lmode="endless">♾️ Endless</button>
+          <button class="mode" data-lmode="speed">⚡ Speed</button>
+          <button class="mode" data-lmode="reverse">🔄 Reverse</button>
+          <button class="mode" data-lmode="map">🗺️ Map</button>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <div class="sec">Players (<span id="pCount">1</span>)</div>
+        <div class="lb" id="playersList"></div>
+      </div>
+      <div class="btns">
+        <button class="btn warm" id="startMp">🚀 Start game</button>
+        <div class="hint" id="waitHost" hidden>Waiting for the host to start the game…</div>
+        <button class="btn ghost" id="leaveBtn">Leave lobby</button>
+      </div>
+    </div>
+    <div class="lobbyMsg" id="lobbyMsg"></div>
+    <div class="btns" id="lbBack"><button class="btn ghost" id="lobbyBack">🏠 Back</button></div>
+  </section>
+
   <!-- HANGAR -->
   <section class="screen scroll" id="hangar">
     <h1 class="ovt">🛠 Hangar</h1>
@@ -312,6 +402,7 @@ button:disabled{opacity:.45;cursor:default}
 
 </div>
 
+<script src="peerjs.min.js"></script>
 <script src="map-data.js"></script>
 <script>
 const DATA = [
@@ -366,6 +457,7 @@ function loadProfile(){
 function saveProfile(){ try { localStorage.setItem(PKEY, JSON.stringify(profile)); } catch(e){} }
 let profile = loadProfile();
 if(!profile.stats) profile.stats = {};
+let LIGHT = false;
 if(!MODES[profile.mode] || (profile.mode === "map" && !HAS_MAP)) profile.mode = "classic";
 
 const RANKS = [["Cadet",0],["Pilot",1000],["Navigator",3000],["Commander",6000],["Captain",10000],["Admiral",16000],["Space Legend",25000]];
@@ -532,6 +624,7 @@ window.addEventListener("resize", resize); resize();
 
 const stars = Array.from({length: 200}, () => ({x: Math.random(), y: Math.random(), z: Math.random() * 0.8 + 0.2, tw: Math.random() * 6}));
 const clouds = Array.from({length: 8}, () => newCloud(true));
+const streaks = Array.from({length: 34}, () => ({ x: Math.random() * W, y: Math.random() * H, len: 20 + Math.random() * 50, v: 0.4 + Math.random() * 0.8 }));
 let particles = [], confetti = [], meteors = [];
 let climb = 0, climbShown = 0, thrust = 0, shake = 0, boost = 0, wobble = 0, meteorTimer = 0;
 let stageNow = 0, planetShow = 0, planetFor = 0;
@@ -567,7 +660,7 @@ function spawnConfetti(n){
 }
 function drawCloud(c, alpha){
   if(alpha <= 0) return;
-  ctx.globalAlpha = alpha * 0.5; ctx.fillStyle = "#6f78b0";
+  ctx.globalAlpha = alpha * (LIGHT ? 0.85 : 0.5); ctx.fillStyle = LIGHT ? "#ffffff" : "#6f78b0";
   const s = c.s;
   ctx.beginPath();
   ctx.arc(c.x, c.y, 22 * s, 0, Math.PI * 2);
@@ -576,7 +669,7 @@ function drawCloud(c, alpha){
   ctx.fill();
 }
 function drawNebula(p){
-  const a = 0.06 + 0.14 * p;
+  const a = (0.06 + 0.14 * p) * (LIGHT ? 0.5 : 1);
   let g = ctx.createRadialGradient(W * 0.2, H * 0.3, 0, W * 0.2, H * 0.3, Math.max(W, H) * 0.6);
   g.addColorStop(0, "rgba(167,139,250," + a + ")"); g.addColorStop(1, "rgba(167,139,250,0)");
   ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
@@ -642,66 +735,116 @@ function drawPad(){
   ctx.fillStyle = "#6ee7ff"; ctx.fillRect(x - 80, y + 4, 8, 4); ctx.fillRect(x + 72, y + 4, 8, 4);
 }
 
-/* ---------- the rocket ---------- */
+/* ---------- the rocket: main body, two side boosters, canopy, blinking lights ---------- */
 function bodyPath(g){
   g.beginPath();
-  g.moveTo(0, -54);
-  g.bezierCurveTo(17, -40, 16, -8, 13, 18);
-  g.lineTo(-13, 18);
-  g.bezierCurveTo(-16, -8, -17, -40, 0, -54);
+  g.moveTo(0, -62);
+  g.bezierCurveTo(16, -46, 15, -8, 12, 20);
+  g.lineTo(-12, 20);
+  g.bezierCurveTo(-15, -8, -16, -46, 0, -62);
   g.closePath();
 }
-function flameLayer(g, w, len, c0, c1){
-  const gr = g.createLinearGradient(0, 25, 0, 25 + len);
-  gr.addColorStop(0, c0); gr.addColorStop(1, c1);
-  g.fillStyle = gr;
+function boosterPath(g, x){
   g.beginPath();
-  g.moveTo(-w, 25);
-  g.quadraticCurveTo(-w * 0.7, 25 + len * 0.55, 0, 25 + len);
-  g.quadraticCurveTo(w * 0.7, 25 + len * 0.55, w, 25);
-  g.closePath(); g.fill();
+  g.moveTo(x, -22);
+  g.bezierCurveTo(x + 6, -16, x + 5.5, 4, x + 5, 22);
+  g.lineTo(x - 5, 22);
+  g.bezierCurveTo(x - 5.5, 4, x - 6, -16, x, -22);
+  g.closePath();
 }
-function paintRocket(g, sk, fl){
-  if(fl > 0.05){
-    const L = (28 + Math.random() * 16) * Math.min(1.3, 0.35 + fl);
-    g.save(); g.globalCompositeOperation = "lighter";
-    flameLayer(g, 11, L * 1.35, "rgba(255,110,40,.95)", "rgba(255,40,0,0)");
-    flameLayer(g, 8, L, "rgba(255,215,100,1)", "rgba(255,140,40,0)");
-    flameLayer(g, 4.5, L * 0.55, "rgba(225,240,255,1)", "rgba(120,180,255,0)");
-    g.restore();
+function flame(g, x, y0, w, len){
+  const layers = [[w, len * 1.35, "rgba(255,110,40,.95)", "rgba(255,40,0,0)"],
+                  [w * 0.72, len, "rgba(255,215,100,1)", "rgba(255,140,40,0)"],
+                  [w * 0.4, len * 0.55, "rgba(225,240,255,1)", "rgba(120,180,255,0)"]];
+  for(const [lw, ll, c0, c1] of layers){
+    const gr = g.createLinearGradient(0, y0, 0, y0 + ll);
+    gr.addColorStop(0, c0); gr.addColorStop(1, c1);
+    g.fillStyle = gr;
+    g.beginPath();
+    g.moveTo(x - lw, y0);
+    g.quadraticCurveTo(x - lw * 0.7, y0 + ll * 0.55, x, y0 + ll);
+    g.quadraticCurveTo(x + lw * 0.7, y0 + ll * 0.55, x + lw, y0);
+    g.closePath(); g.fill();
   }
-  const nz = g.createLinearGradient(-11, 0, 11, 0);
+}
+function metal(g, x0, x1, sk){
+  const gr = g.createLinearGradient(x0, 0, x1, 0);
+  gr.addColorStop(0, sk.body[2]); gr.addColorStop(0.35, sk.body[1]); gr.addColorStop(0.6, sk.body[1]); gr.addColorStop(1, sk.body[0]);
+  return gr;
+}
+function nozzle(g, x, y, w){
+  const nz = g.createLinearGradient(x - w, 0, x + w, 0);
   nz.addColorStop(0, "#2b2f3a"); nz.addColorStop(0.5, "#8b93a7"); nz.addColorStop(1, "#22252e");
   g.fillStyle = nz;
-  g.beginPath(); g.moveTo(-8, 17); g.lineTo(8, 17); g.lineTo(11, 27); g.lineTo(-11, 27); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(x - w * 0.7, y); g.lineTo(x + w * 0.7, y); g.lineTo(x + w, y + 9); g.lineTo(x - w, y + 9); g.closePath(); g.fill();
+}
+function paintRocket(g, sk, fl, t){
+  t = t || performance.now();
+  /* flames: one big main engine and two booster engines */
+  if(fl > 0.05){
+    const L = (30 + Math.random() * 18) * Math.min(1.4, 0.4 + fl);
+    g.save(); g.globalCompositeOperation = "lighter";
+    flame(g, 0, 28, 9.5, L);
+    flame(g, -19, 29, 5, L * 0.7 * (0.85 + Math.random() * 0.3));
+    flame(g, 19, 29, 5, L * 0.7 * (0.85 + Math.random() * 0.3));
+    const glow = g.createRadialGradient(0, 30, 0, 0, 30, 26);
+    glow.addColorStop(0, "rgba(255,190,90," + (0.35 * Math.min(1, fl)) + ")"); glow.addColorStop(1, "rgba(255,120,40,0)");
+    g.fillStyle = glow; g.beginPath(); g.arc(0, 30, 26, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  nozzle(g, 0, 19, 10); nozzle(g, -19, 21, 5.5); nozzle(g, 19, 21, 5.5);
+
   if(sk.glow){ g.shadowColor = sk.glow; g.shadowBlur = 18; }
+  /* swept fins on the outside of the boosters */
   g.fillStyle = sk.fins;
-  g.beginPath(); g.moveTo(-12, -2); g.quadraticCurveTo(-30, 8, -30, 28); g.lineTo(-20, 24); g.lineTo(-12, 18); g.closePath(); g.fill();
-  g.beginPath(); g.moveTo(12, -2); g.quadraticCurveTo(30, 8, 30, 28); g.lineTo(20, 24); g.lineTo(12, 18); g.closePath(); g.fill();
-  const bg = g.createLinearGradient(-15, 0, 15, 0);
-  bg.addColorStop(0, sk.body[2]); bg.addColorStop(0.35, sk.body[1]); bg.addColorStop(0.6, sk.body[1]); bg.addColorStop(1, sk.body[0]);
-  g.fillStyle = bg; bodyPath(g); g.fill();
+  g.beginPath(); g.moveTo(-23, 2); g.quadraticCurveTo(-36, 12, -36, 31); g.lineTo(-27, 27); g.lineTo(-22, 21); g.closePath(); g.fill();
+  g.beginPath(); g.moveTo(23, 2); g.quadraticCurveTo(36, 12, 36, 31); g.lineTo(27, 27); g.lineTo(22, 21); g.closePath(); g.fill();
+  /* struts holding the boosters */
+  g.fillStyle = "#3a4052";
+  g.fillRect(-15, -8, 4, 3); g.fillRect(11, -8, 4, 3); g.fillRect(-15, 11, 4, 3); g.fillRect(11, 11, 4, 3);
+  /* boosters */
+  for(const bx of [-19, 19]){
+    g.fillStyle = metal(g, bx - 6, bx + 6, sk); boosterPath(g, bx); g.fill();
+    g.save(); boosterPath(g, bx); g.clip();
+    g.fillStyle = sk.nose; g.fillRect(bx - 7, -24, 14, 9);
+    g.fillStyle = sk.accent; g.fillRect(bx - 7, 10, 14, 3);
+    g.restore();
+  }
+  /* main body */
+  g.fillStyle = metal(g, -15, 15, sk); bodyPath(g); g.fill();
   g.shadowBlur = 0;
   g.save(); bodyPath(g); g.clip();
-  g.fillStyle = sk.nose; g.fillRect(-20, -60, 40, 26);
-  g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(-20, -35, 40, 2);
-  g.fillStyle = sk.accent; g.fillRect(-20, 4, 40, 5); g.fillRect(-20, 11, 40, 2);
+  g.fillStyle = sk.nose; g.fillRect(-20, -66, 40, 22);
+  g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(-20, -45, 40, 2);
+  g.fillStyle = sk.accent; g.fillRect(-20, 2, 40, 6); g.fillRect(-20, 11, 40, 2);
   g.strokeStyle = "rgba(0,0,0,.18)"; g.lineWidth = 0.8;
-  g.beginPath(); g.moveTo(-20, -24); g.lineTo(20, -24); g.moveTo(-20, -2); g.lineTo(20, -2); g.stroke();
+  g.beginPath(); g.moveTo(-20, -10); g.lineTo(20, -10); g.moveTo(0, -8); g.lineTo(0, 2); g.stroke();
   g.fillStyle = "rgba(0,0,0,.25)";
-  for(let x = -10; x <= 10; x += 5){ g.beginPath(); g.arc(x, -2, 0.7, 0, Math.PI * 2); g.fill(); }
+  for(let x = -9; x <= 9; x += 4.5){ g.beginPath(); g.arc(x, -10, 0.7, 0, Math.PI * 2); g.fill(); }
   const sh = g.createLinearGradient(-12, 0, -2, 0);
-  sh.addColorStop(0, "rgba(255,255,255,0)"); sh.addColorStop(0.5, "rgba(255,255,255,.35)"); sh.addColorStop(1, "rgba(255,255,255,0)");
-  g.fillStyle = sh; g.fillRect(-12, -50, 10, 70);
+  sh.addColorStop(0, "rgba(255,255,255,0)"); sh.addColorStop(0.5, "rgba(255,255,255,.38)"); sh.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = sh; g.fillRect(-12, -58, 10, 80);
   g.restore();
-  g.fillStyle = sk.fins; g.fillRect(-1.6, 6, 3.2, 20);
-  const wg = g.createRadialGradient(-2, -17, 1, 0, -14, 7);
-  wg.addColorStop(0, "#ffffff"); wg.addColorStop(0.25, sk.win); wg.addColorStop(1, "#0b1230");
-  g.fillStyle = wg; g.beginPath(); g.arc(0, -14, 6.5, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = "#c9d1e3"; g.lineWidth = 2.4; g.stroke();
-  g.strokeStyle = "rgba(0,0,0,.35)"; g.lineWidth = 0.8; g.beginPath(); g.arc(0, -14, 8, 0, Math.PI * 2); g.stroke();
-  g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.arc(-2.4, -16.4, 1.6, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = "rgba(0,0,0,.28)"; g.lineWidth = 1; bodyPath(g); g.stroke();
+  /* cockpit canopy */
+  const cg = g.createLinearGradient(-5, -40, 5, -18);
+  cg.addColorStop(0, "#ffffff"); cg.addColorStop(0.3, sk.win); cg.addColorStop(1, "#0b1230");
+  g.fillStyle = cg;
+  g.beginPath(); g.ellipse(0, -29, 5.5, 10, 0, 0, Math.PI * 2); g.fill();
+  g.strokeStyle = "#c9d1e3"; g.lineWidth = 2; g.stroke();
+  g.fillStyle = "rgba(255,255,255,.85)";
+  g.beginPath(); g.ellipse(-1.8, -33, 1.4, 3.2, -0.2, 0, Math.PI * 2); g.fill();
+  /* blinking navigation lights on the fin tips and a beacon on the nose */
+  const on = Math.sin(t / 170) > 0;
+  const light = (x, y, c, a) => {
+    g.save(); g.globalAlpha = a; g.shadowColor = c; g.shadowBlur = a > 0.5 ? 10 : 0;
+    g.fillStyle = c; g.beginPath(); g.arc(x, y, 2, 0, Math.PI * 2); g.fill(); g.restore();
+  };
+  light(-35, 30, "#ff4d4d", on ? 1 : 0.3);
+  light(35, 30, "#4dff88", on ? 0.3 : 1);
+  light(0, -61, "#ffffff", Math.sin(t / 90) > 0.6 ? 1 : 0.2);
+  /* outlines */
+  g.strokeStyle = "rgba(0,0,0,.28)"; g.lineWidth = 1;
+  bodyPath(g); g.stroke(); boosterPath(g, -19); g.stroke(); boosterPath(g, 19); g.stroke();
 }
 
 let last = performance.now();
@@ -709,23 +852,35 @@ function frame(t){
   const dt = Math.min(0.05, (t - last) / 1000); last = t;
   const p = climbShown;
   const pSky = stageNow >= 1 ? 1 : p;
-  const top = mix("#0d1438", "#000000", Math.min(1, pSky * 1.15));
-  const bot = mix("#2a2363", "#05060f", Math.min(1, pSky * 1.05));
+  const top = LIGHT ? mix("#3d9bff", "#1f2d78", Math.min(1, pSky * 0.85)) : mix("#0d1438", "#000000", Math.min(1, pSky * 1.15));
+  const bot = LIGHT ? mix("#d4eeff", "#7486d4", Math.min(1, pSky * 0.85)) : mix("#2a2363", "#05060f", Math.min(1, pSky * 1.05));
   const grad = ctx.createLinearGradient(0, 0, 0, H);
   grad.addColorStop(0, top); grad.addColorStop(1, bot);
   ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "rgba(0,0,8," + Math.min(0.85, pSky * 0.9).toFixed(3) + ")"; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(0,0,8," + (LIGHT ? Math.min(0.2, pSky * 0.2) : Math.min(0.85, pSky * 0.9)).toFixed(3) + ")"; ctx.fillRect(0, 0, W, H);
   drawNebula(pSky);
 
   boost *= Math.pow(0.02, dt);
-  const speed = 0.3 + boost * 3 + pSky * 1.2;
+  const speed = 1.2 + boost * 7 + thrust * 2 + pSky * 1.5;
+  const starVis = LIGHT ? pSky * 0.9 : 0.45 + pSky;
   ctx.fillStyle = "#ffffff";
   for(const s of stars){
     s.y += speed * s.z * dt * 60 / H;
     if(s.y > 1){ s.y -= 1; s.x = Math.random(); }
     const tw = 0.7 + 0.3 * Math.sin(t / 400 + s.tw);
-    ctx.globalAlpha = Math.min(1, (0.25 + s.z * 0.75) * (0.45 + pSky) * tw);
+    ctx.globalAlpha = Math.min(1, (0.25 + s.z * 0.75) * starVis * tw);
     ctx.beginPath(); ctx.arc(s.x * W, s.y * H, s.z * 1.9, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  /* speed lines streaming past, so the rocket always looks like it is flying */
+  ctx.strokeStyle = LIGHT ? "#ffffff" : "rgb(200,215,255)";
+  ctx.lineWidth = 1.5;
+  for(const k of streaks){
+    k.y += (speed * 6 + 4) * k.v * dt * 60;
+    if(k.y - k.len * 3 > H){ k.y = -Math.random() * 120; k.x = Math.random() * W; }
+    const len = k.len * (0.6 + boost * 1.6 + thrust * 0.5);
+    ctx.globalAlpha = (LIGHT ? 0.55 : 0.22) * k.v;
+    ctx.beginPath(); ctx.moveTo(k.x, k.y); ctx.lineTo(k.x, k.y - len); ctx.stroke();
   }
   ctx.globalAlpha = 1;
 
@@ -764,22 +919,27 @@ function frame(t){
   const r = rocketXY();
   const sx = shake > 0.01 ? (Math.random() - 0.5) * 14 * shake : 0;
   const sy = shake > 0.01 ? (Math.random() - 0.5) * 14 * shake : 0;
-  if(thrust > 0.4){
-    for(let i = 0; i < 3; i++){
-      particles.push({ x: r.x + (Math.random() - 0.5) * 12, y: r.y + 42, vx: (Math.random() - 0.5) * 1.4, vy: 2 + Math.random() * 2.5,
-        life: 1, c: Math.random() < 0.5 ? "#ffd27f" : "#ff8a3d", r: 2 + Math.random() * 2.5 });
-    }
+  const fx = r.x + sx + (Math.random() - 0.5) * 0.8, fy = r.y + sy + Math.sin(t / 320) * 4;
+  /* exhaust: sparks plus a smoke trail that is always on */
+  for(let i = 0; i < (thrust > 0.4 ? 4 : 2); i++){
+    particles.push({ x: fx + (Math.random() - 0.5) * 16, y: fy + 52, vx: (Math.random() - 0.5) * 1.2, vy: 2.5 + Math.random() * 2.5,
+      life: 1, c: Math.random() < 0.5 ? "#ffd27f" : "#ff8a3d", r: 1.5 + Math.random() * 2 });
+  }
+  if(Math.random() < 0.8){
+    particles.push({ x: fx + (Math.random() - 0.5) * 20, y: fy + 68, vx: (Math.random() - 0.5) * 0.8, vy: 3 + Math.random() * 2,
+      life: 1, c: LIGHT ? "rgba(255,255,255,.85)" : "rgba(190,198,230,.4)", r: 4 + Math.random() * 4, grow: 0.35, fade: 0.9 });
   }
   ctx.save();
-  ctx.translate(r.x + sx, r.y + sy);
-  ctx.rotate(Math.sin(t / 600) * 0.035 + wobble);
+  ctx.translate(fx, fy);
+  ctx.rotate(Math.sin(t / 600) * 0.04 + wobble);
   ctx.scale(1.35, 1.35);
-  paintRocket(ctx, SKINS[profile.skin] || SKINS.classic, Math.max(thrust, 0.18));
+  paintRocket(ctx, SKINS[profile.skin] || SKINS.classic, Math.max(thrust, 0.45), t);
   ctx.restore();
 
   particles = particles.filter(q => q.life > 0);
   for(const q of particles){
-    q.x += q.vx * dt * 60; q.y += q.vy * dt * 60; q.vy += 0.06 * dt * 60; q.life -= dt * 1.4;
+    q.x += q.vx * dt * 60; q.y += q.vy * dt * 60; q.vy += 0.06 * dt * 60; q.life -= dt * (q.fade || 1.4);
+    if(q.grow) q.r += q.grow * dt * 60;
     ctx.globalAlpha = Math.max(0, q.life); ctx.fillStyle = q.c;
     ctx.beginPath(); ctx.arc(q.x, q.y, q.r, 0, Math.PI * 2); ctx.fill();
   }
@@ -832,6 +992,7 @@ if(!HAS_MAP) document.querySelector('[data-mode="map"]').disabled = true;
 let gameToken = 0, tickId = null;
 function show(id){
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id));
+  document.body.classList.toggle("ingame", id === "game");
   if(id !== "game"){
     clearInterval(tickId); gameToken++;
     const cd = document.getElementById("cd"); cd.classList.remove("on"); cd.innerHTML = "";
@@ -848,7 +1009,7 @@ function renderMenu(){
   document.getElementById("mMastered").textContent = masteredCount();
   document.getElementById("bestLine").textContent = "Best score: " + profile.best.toLocaleString() + (profile.bestSpeed ? " · Speed Run best: " + profile.bestSpeed : "");
   document.getElementById("menuPractice").hidden = !(profile.lastMissed && profile.lastMissed.length);
-  document.querySelectorAll(".mode").forEach(b => b.classList.toggle("on", b.dataset.mode === profile.mode));
+  document.querySelectorAll(".mode[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === profile.mode));
   const banner = document.getElementById("chBanner");
   banner.hidden = !incoming;
   if(incoming){
@@ -871,7 +1032,7 @@ function renderHangar(){
     card.className = "skin" + (profile.skin === id ? " on" : "");
     const c = document.createElement("canvas");
     c.width = 180; c.height = 240; c.style.width = "90px"; c.style.height = "120px";
-    const g = c.getContext("2d"); g.scale(2, 2); g.translate(45, 64); g.scale(1.05, 1.05);
+    const g = c.getContext("2d"); g.scale(2, 2); g.translate(45, 68); g.scale(0.95, 0.95);
     paintRocket(g, sk, 0.6);
     const nm = document.createElement("div"); nm.className = "skinName"; nm.textContent = sk.name;
     const b = document.createElement("button"); b.className = "mini";
@@ -1030,8 +1191,10 @@ function handleEnter(){
 }
 
 /* list = practice list (optional), ch = challenge (optional) */
-function startGame(list, ch){
+function startGame(list, ch, isMp){
   audioOn();
+  mpGame = !!isMp;
+  renderMpBoard();
   gameToken++;
   const token = gameToken;
   clearInterval(tickId);
@@ -1226,6 +1389,7 @@ function answer(typed){
     loseLife();
   }
   updateHud();
+  reportScore(false);
   qi++;
   setTimeout(() => { if(token === gameToken) nextQ(); }, speed ? (ok ? 650 : 1300) : (ok ? 1900 : 2600));
 }
@@ -1248,6 +1412,7 @@ function skip(){
   beep(400, 0.2, "triangle", 0.1);
   loseLife();
   updateHud();
+  reportScore(false);
   qi++;
   setTimeout(() => { if(token === gameToken) nextQ(); }, speed ? 800 : 2000);
 }
@@ -1287,7 +1452,8 @@ homeBtn.onclick = () => {
   locked = true; clearInterval(tickId);
   climb = 0; stageNow = 0; thrust = 0;
   challenge = null;
-  show("menu");
+  if(mpGame && mp){ reportScore(true); mpGame = false; showRoom(); }
+  else { mpGame = false; show("menu"); }
 };
 
 /* ---------- end of mission ---------- */
@@ -1311,6 +1477,7 @@ function finish(){
   const bonus = badges.reduce((s, b) => s + b[2], 0);
   score += bonus;
   lastScore = score;
+  reportScore(true);
 
   const oldRank = rankInfo(profile.xp);
   const oldBest = profile.best;
@@ -1344,9 +1511,12 @@ function finish(){
 
   /* group challenge leaderboard */
   const chBox = document.getElementById("chResult");
-  chBox.hidden = !challenge;
+  chBox.hidden = !challenge || mpGame;
+  document.getElementById("mpResult").hidden = !(mpGame && mp);
+  if(mp) document.getElementById("mpResCode").textContent = mp.code;
+  renderMpBoard();
   document.getElementById("shareMsg").textContent = "";
-  if(challenge){
+  if(challenge && !mpGame){
     document.getElementById("chModeName").textContent = MODES[challenge.m].name;
     document.getElementById("nameIn").value = profile.name || "";
     renderBoard(document.getElementById("chLb"), challenge.p, null, ["You", score]);
@@ -1445,6 +1615,264 @@ async function shareChallenge(){
   beep(880, 0.12, "triangle", 0.12);
 }
 
+/* ---------- light / dark mode ---------- */
+function applyTheme(){
+  LIGHT = profile.theme === "light";
+  document.body.classList.toggle("light", LIGHT);
+  document.getElementById("themeBtn").textContent = LIGHT ? "🌙" : "☀️";
+}
+document.getElementById("themeBtn").onclick = () => {
+  profile.theme = LIGHT ? "dark" : "light"; saveProfile(); applyTheme();
+  beep(800, 0.06, "triangle", 0.08);
+};
+
+/* ---------- multiplayer lobby: friends connect straight to the host's browser (PeerJS) ---------- */
+const PEER_PREFIX = "capital-launch-lobby-";
+const CODE_CHARS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const MAX_PLAYERS = 12;
+let mp = null, mpGame = false;
+function newCode(){ let c = ""; for(let i = 0; i < 5; i++) c += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]; return c; }
+function peerOpts(){ return Object.assign({ debug: 0 }, window.PEER_CFG || {}); }
+function lobbyMsg(t){ document.getElementById("lobbyMsg").textContent = t || ""; }
+function cleanName(n){ return String(n == null ? "" : n).trim().slice(0, 16) || "Player"; }
+function num(v){ v = Math.floor(Number(v)); return isFinite(v) && v > 0 ? Math.min(v, 1e7) : 0; }
+function myName(){ const v = cleanName(document.getElementById("mpName").value || profile.name); profile.name = v; saveProfile(); return v; }
+function netErr(err){
+  const t = err && err.type;
+  if(t === "network" || t === "server-error" || t === "socket-error" || t === "socket-closed") return "Couldn't reach the multiplayer server. Check your internet and try again.";
+  if(t === "browser-incompatible") return "This browser can't do multiplayer. Try Chrome, Safari, or Edge.";
+  return "Connection problem" + (t ? " (" + t + ")" : "") + ". Try again.";
+}
+function noPeer(){ if(typeof Peer === "undefined"){ lobbyMsg("Multiplayer couldn't load. Check your internet and refresh."); return true; } return false; }
+
+function openLobby(){
+  audioOn();
+  if(mp){ showRoom(); return; }
+  show("lobby");
+  document.getElementById("lbStart").hidden = false;
+  document.getElementById("lbRoom").hidden = true;
+  document.getElementById("lbBack").hidden = false;
+  document.getElementById("mpName").value = profile.name || "";
+}
+function showRoom(){
+  show("lobby");
+  document.getElementById("lbStart").hidden = true;
+  document.getElementById("lbRoom").hidden = false;
+  document.getElementById("lbBack").hidden = true;
+  renderRoom();
+}
+function renderRoom(){
+  if(!mp) return;
+  document.getElementById("roomCode").textContent = mp.code;
+  document.getElementById("startMp").hidden = !mp.host;
+  document.getElementById("waitHost").hidden = mp.host;
+  document.getElementById("modeWho").textContent = mp.host ? "· you pick" : "· the host picks";
+  document.querySelectorAll("[data-lmode]").forEach(b => {
+    b.classList.toggle("on", b.dataset.lmode === mp.mode);
+    b.disabled = !mp.host || (b.dataset.lmode === "map" && !HAS_MAP);
+  });
+  const list = document.getElementById("playersList");
+  list.innerHTML = "";
+  mp.players.forEach((p, i) => {
+    const row = document.createElement("div");
+    const me = p.id === mp.myId;
+    row.className = "lbr" + (me ? " me" : "");
+    const a = document.createElement("span"); a.textContent = (i === 0 ? "👑 " : "🧑‍🚀 ") + p.name + (me ? " (you)" : "");
+    const b = document.createElement("b"); b.textContent = i === 0 ? "host" : "ready";
+    row.append(a, b); list.appendChild(row);
+  });
+  document.getElementById("pCount").textContent = mp.players.length;
+}
+function leaveLobby(keepMsg){
+  if(mp){ try { mp.peer && mp.peer.destroy(); } catch(e){} }
+  mp = null; mpGame = false;
+  if(!keepMsg) lobbyMsg("");
+  document.getElementById("lbStart").hidden = false;
+  document.getElementById("lbRoom").hidden = true;
+  document.getElementById("lbBack").hidden = false;
+  renderMpBoard();
+}
+function hostGone(){
+  const inGame = document.getElementById("game").classList.contains("on");
+  leaveLobby(true);
+  lobbyMsg("The host closed the lobby.");
+  if(!inGame) show("lobby");
+}
+
+/* host side */
+function createLobby(tries){
+  if(noPeer()) return;
+  tries = tries || 0;
+  const name = myName();
+  const code = newCode();
+  lobbyMsg("Creating lobby…");
+  const peer = new Peer(PEER_PREFIX + code.toLowerCase(), peerOpts());
+  mp = { host: true, code, peer, conns: new Map(), players: [{ id: "host", name }], mode: profile.mode, scores: {}, myId: "host", rows: [] };
+  peer.on("open", () => { if(mp && mp.peer === peer){ lobbyMsg(""); showRoom(); } });
+  peer.on("connection", conn => hostConn(conn));
+  peer.on("disconnected", () => { try { if(!peer.destroyed) peer.reconnect(); } catch(e){} });
+  peer.on("error", err => {
+    if(!mp || mp.peer !== peer) return;
+    if(err.type === "unavailable-id" && tries < 5){ try { peer.destroy(); } catch(e){} createLobby(tries + 1); return; }
+    if(err.type === "peer-unavailable") return;
+    lobbyMsg(netErr(err));
+    if(document.getElementById("lbRoom").hidden) leaveLobby(true);
+  });
+}
+function hostConn(conn){
+  conn.on("data", d => {
+    if(!mp || !mp.host || !d || typeof d !== "object") return;
+    if(d.t === "hello"){
+      if(mp.players.length >= MAX_PLAYERS && !mp.conns.has(conn.peer)){ try { conn.send({ t: "full" }); } catch(e){} setTimeout(() => conn.close(), 300); return; }
+      mp.conns.set(conn.peer, conn);
+      mp.players = mp.players.filter(p => p.id !== conn.peer);
+      mp.players.push({ id: conn.peer, name: cleanName(d.name) });
+      broadcastLobby();
+      sendAll({ t: "board", rows: boardRows() });
+      beep(900, 0.08, "triangle", 0.1);
+    } else if(d.t === "score"){
+      const p = mp.players.find(p => p.id === conn.peer);
+      if(!p) return;
+      mp.scores[conn.peer] = { name: p.name, score: num(d.score), correct: num(d.correct), done: !!d.done };
+      broadcastBoard();
+    }
+  });
+  conn.on("close", () => {
+    if(!mp || !mp.host) return;
+    mp.conns.delete(conn.peer);
+    mp.players = mp.players.filter(p => p.id !== conn.peer);
+    broadcastLobby();
+  });
+}
+function sendAll(msg){ if(!mp || !mp.conns) return; mp.conns.forEach(c => { try { if(c.open) c.send(msg); } catch(e){} }); }
+function broadcastLobby(){
+  if(!mp || !mp.host) return;
+  sendAll({ t: "lobby", code: mp.code, mode: mp.mode, players: mp.players.map(p => ({ id: p.id, name: p.name })) });
+  renderRoom();
+}
+function boardRows(){
+  if(!mp) return [];
+  return Object.entries(mp.scores).map(([id, s]) => ({ id, name: s.name, score: s.score, correct: s.correct, done: s.done }))
+    .sort((a, b) => b.score - a.score);
+}
+function broadcastBoard(){ const rows = boardRows(); mp.rows = rows; sendAll({ t: "board", rows }); renderMpBoard(); }
+function hostStart(){
+  if(!mp || !mp.host) return;
+  const seed = Math.floor(Math.random() * 4294967295);
+  mp.scores = {};
+  mp.players.forEach(p => { mp.scores[p.id] = { name: p.name, score: 0, correct: 0, done: false }; });
+  sendAll({ t: "start", seed, mode: mp.mode });
+  broadcastBoard();
+  startGame(null, { s: seed, m: mp.mode, p: [] }, true);
+}
+
+/* guest side */
+function joinLobby(){
+  if(noPeer()) return;
+  const code = document.getElementById("codeIn").value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if(code.length !== 5){ lobbyMsg("Lobby codes are 5 letters and numbers."); return; }
+  if(mp) leaveLobby(true);
+  const name = myName();
+  lobbyMsg("Joining " + code + "…");
+  const peer = new Peer(peerOpts());
+  mp = { host: false, code, peer, conn: null, players: [], mode: "classic", scores: {}, myId: null, rows: [] };
+  let joined = false;
+  const failT = setTimeout(() => {
+    if(!joined && mp && mp.peer === peer){ leaveLobby(true); lobbyMsg("Couldn't reach lobby " + code + ". Check the code and try again."); }
+  }, 15000);
+  peer.on("open", id => {
+    if(!mp || mp.peer !== peer) return;
+    mp.myId = id;
+    const conn = peer.connect(PEER_PREFIX + code.toLowerCase(), { reliable: true });
+    mp.conn = conn;
+    conn.on("open", () => {
+      if(!mp || mp.conn !== conn) return;
+      joined = true; clearTimeout(failT);
+      conn.send({ t: "hello", name });
+      lobbyMsg(""); showRoom();
+    });
+    conn.on("data", d => guestData(d));
+    conn.on("close", () => { if(mp && !mp.host && mp.conn === conn) hostGone(); });
+  });
+  peer.on("error", err => {
+    if(!mp || mp.peer !== peer) return;
+    if(joined && err.type !== "peer-unavailable"){ hostGone(); return; }
+    if(joined) return;
+    clearTimeout(failT);
+    leaveLobby(true);
+    lobbyMsg(err.type === "peer-unavailable" ? "No lobby found with code " + code + "." : netErr(err));
+  });
+}
+function guestData(d){
+  if(!mp || mp.host || !d || typeof d !== "object") return;
+  if(d.t === "lobby"){
+    mp.players = Array.isArray(d.players) ? d.players.slice(0, MAX_PLAYERS).map(p => ({ id: String(p && p.id), name: cleanName(p && p.name) })) : [];
+    if(MODES[d.mode]) mp.mode = d.mode;
+    renderRoom();
+  } else if(d.t === "start"){
+    if(!MODES[d.mode]) return;
+    mp.mode = d.mode; mp.rows = [];
+    startGame(null, { s: Number(d.seed) >>> 0, m: d.mode, p: [] }, true);
+  } else if(d.t === "board"){
+    mp.rows = Array.isArray(d.rows) ? d.rows.slice(0, MAX_PLAYERS).map(r => ({ id: String(r && r.id), name: cleanName(r && r.name), score: num(r && r.score), correct: num(r && r.correct), done: !!(r && r.done) })) : [];
+    renderMpBoard();
+  } else if(d.t === "full"){
+    leaveLobby(true); lobbyMsg("That lobby is full.");
+  }
+}
+
+/* both sides: send my score, show the live board */
+function reportScore(done){
+  if(!mpGame || !mp) return;
+  if(mp.host){
+    mp.scores.host = { name: mp.players[0].name, score: num(score), correct: num(correct), done: !!done };
+    broadcastBoard();
+  } else if(mp.conn && mp.conn.open){
+    try { mp.conn.send({ t: "score", score, correct, done: !!done }); } catch(e){}
+  }
+}
+function renderMpBoard(){
+  const strip = document.getElementById("mpStrip");
+  const board = document.getElementById("mpBoard");
+  strip.innerHTML = ""; board.innerHTML = "";
+  strip.hidden = !(mpGame && mp);
+  if(!mp) return;
+  const rows = mp.host ? boardRows() : (mp.rows || []);
+  rows.slice(0, 5).forEach((r, i) => {
+    const sp = document.createElement("span");
+    if(r.id === mp.myId) sp.className = "me";
+    sp.textContent = (["🥇","🥈","🥉"][i] || (i + 1) + ".") + " " + r.name + " " + r.score.toLocaleString();
+    strip.appendChild(sp);
+  });
+  rows.forEach((r, i) => {
+    const row = document.createElement("div");
+    row.className = "lbr" + (r.id === mp.myId ? " me" : "");
+    const a = document.createElement("span");
+    a.textContent = (["🥇","🥈","🥉"][i] || (i + 1) + ".") + " " + r.name + (r.done ? " ✓" : " · playing…");
+    const b = document.createElement("b"); b.textContent = r.score.toLocaleString();
+    row.append(a, b); board.appendChild(row);
+  });
+}
+
+document.getElementById("createBtn").onclick = () => { audioOn(); createLobby(); };
+document.getElementById("joinBtn").onclick = () => { audioOn(); joinLobby(); };
+document.getElementById("codeIn").addEventListener("input", e => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 5); });
+document.getElementById("codeIn").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); joinLobby(); } });
+document.getElementById("startMp").onclick = hostStart;
+document.getElementById("leaveBtn").onclick = () => { leaveLobby(); };
+document.getElementById("lobbyBack").onclick = () => { lobbyMsg(""); show("menu"); };
+document.getElementById("backLobbyBtn").onclick = () => { mpGame = false; climb = 0; stageNow = 0; if(mp) showRoom(); else openLobby(); };
+document.getElementById("copyCode").onclick = () => {
+  if(!mp) return;
+  const code = mp.code;
+  if(navigator.clipboard) navigator.clipboard.writeText(code).then(() => lobbyMsg("Code " + code + " copied!"), () => lobbyMsg("Your code is " + code));
+  else lobbyMsg("Your code is " + code);
+};
+document.querySelectorAll("[data-lmode]").forEach(b => b.onclick = () => {
+  if(!mp || !mp.host || b.disabled) return;
+  mp.mode = b.dataset.lmode; broadcastLobby(); beep(700, 0.08, "triangle", 0.1);
+});
+
 /* ---------- inputs and buttons ---------- */
 input.addEventListener("input", () => {
   if(locked) return;
@@ -1462,20 +1890,21 @@ boostBtn.onclick = useBoost;
 skipBtn.onclick = skip;
 document.getElementById("shareBtn").onclick = shareChallenge;
 document.getElementById("nameIn").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); shareChallenge(); } });
-document.querySelectorAll(".mode").forEach(b => b.onclick = () => {
+document.querySelectorAll(".mode[data-mode]").forEach(b => b.onclick = () => {
   if(b.disabled) return;
   audioOn(); profile.mode = b.dataset.mode; saveProfile(); renderMenu(); beep(700, 0.08, "triangle", 0.1);
 });
 document.getElementById("startBtn").onclick = () => startGame();
-document.getElementById("chNewBtn").onclick = () => startGame(null, { s: Math.floor(Math.random() * 4294967295), m: profile.mode, p: [] });
+document.getElementById("chNewBtn").onclick = openLobby;
 document.getElementById("chAccept").onclick = () => { if(incoming) startGame(null, incoming); };
 document.getElementById("againBtn").onclick = () => startGame();
 document.getElementById("practiceBtn").onclick = () => startGame(profile.lastMissed.slice());
 document.getElementById("menuPractice").onclick = () => startGame(profile.lastMissed.slice());
-document.getElementById("menuBtn").onclick = () => { climb = 0; stageNow = 0; show("menu"); };
+document.getElementById("menuBtn").onclick = () => { climb = 0; stageNow = 0; mpGame = false; show("menu"); };
 document.getElementById("hangarBtn").onclick = () => show("hangar");
 document.getElementById("hangarBtn2").onclick = () => show("hangar");
 document.getElementById("hangarBack").onclick = () => show("menu");
+applyTheme();
 renderMenu();
 </script>
 </body>

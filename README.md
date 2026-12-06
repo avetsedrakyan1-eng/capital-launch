@@ -11,7 +11,8 @@ Type the capital of each state before the 20-second timer runs out. Every correc
 - **Four modes:** Classic (10 states), Endless (keep going until you lose 3 lives), Reverse (see the capital, type the state), and Map (a state glows on a US map and you name its capital).
 - **Speed Run:** start with a 60-second clock and answer as many capitals as you can. Each right answer adds 3 seconds and each wrong answer takes 2 away.
 - **New places:** in Endless, every 10 correct answers takes you to a new destination: the Moon, Mars, Jupiter, Saturn, then Neptune.
-- **Group challenges:** tap "Challenge friends" to play a round, then share the link. Everyone who opens it gets the same states, and each player's score is added to the leaderboard inside the link.
+- **Play with friends:** create a lobby to get a 5-character code. Friends type the code to join from their own device, the host picks the mode and starts the game, and everyone plays the same states with a live leaderboard.
+- **Light and dark mode:** switch with the ☀️/🌙 button in the corner.
 - **Home button:** leave a game at any time (tap twice to confirm).
 - **Weak-spot learning:** states you miss come back more often, and the menu tracks how many of the 50 you've mastered.
 - **Time Boost:** every 5 correct in a row earns a power-up that adds 10 seconds.
@@ -39,6 +40,10 @@ Pull requests are welcome. Ideas: more study sets (state nicknames, abbreviation
 ## License
 
 MIT. See `LICENSE`.
+
+## Third-party code and data
+
+`peerjs.min.js` is [PeerJS](https://github.com/peers/peerjs) 1.5.5 (MIT license). It connects players' browsers directly for multiplayer lobbies, using the free PeerJS cloud server to find each other.
 
 ## Map data
 
