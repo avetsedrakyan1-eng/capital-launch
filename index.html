@@ -194,6 +194,15 @@ button:disabled{opacity:.45;cursor:default}
 .tierPop span{display:block;font-size:13px;letter-spacing:3px;text-transform:uppercase;margin-top:2px}
 @keyframes tierUp{0%{opacity:0;transform:translate(-50%,16px) scale(.5)}15%{opacity:1;transform:translate(-50%,0) scale(1.15)}30%{transform:translate(-50%,-6px) scale(1)}100%{opacity:0;transform:translate(-50%,-80px) scale(1)}}
 body.light .tierPop{text-shadow:0 2px 0 #fff,0 0 12px #fff}
+.ansStyle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.mcGrid{display:none;grid-template-columns:1fr 1fr;gap:10px}
+.mcBtn{font:inherit;font-weight:800;font-size:17px;min-height:58px;padding:8px;border-radius:14px;border:2px solid rgba(167,139,250,.45);background:var(--field);color:var(--ink);cursor:pointer;backdrop-filter:blur(8px);transition:transform .12s,border-color .2s,background .2s;animation:slidein .3s both;line-height:1.2;position:relative}
+.mcBtn small{position:absolute;top:5px;left:8px;font-size:10px;color:var(--muted);font-weight:700}
+.mcBtn:hover:not(:disabled){transform:translateY(-2px);border-color:var(--cyan)}
+.mcBtn:disabled{opacity:1;cursor:default}
+.mcBtn.right{background:rgba(16,120,80,.9);border-color:var(--good);color:#fff;animation:pop .5s}
+.mcBtn.wrong{background:rgba(150,40,40,.9);border-color:var(--bad);color:#fff;animation:shake .4s}
+.mcBtn.gone{opacity:.2;text-decoration:line-through}
 @keyframes mk{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.6)}}
 
 /* light (bright) mode */
@@ -246,6 +255,10 @@ body.light .newbest{color:#b45309}
       <button class="mode" data-mode="map">🗺️ Map<small>find it on the map</small></button>
       <button class="mode wide" data-mode="speed">⚡ Speed Run<small>60s clock · +3s per right answer</small></button>
     </div>
+    <div class="ansStyle">
+      <button class="mode" data-mc="0">⌨️ Type it<small>full points</small></button>
+      <button class="mode" data-mc="1">🔘 Multiple choice<small>pick from 4 · fewer points</small></button>
+    </div>
     <div class="btns">
       <button class="btn" id="startBtn">🚀 Launch</button>
       <button class="btn warm" id="chNewBtn">👥 Play with friends</button>
@@ -256,6 +269,7 @@ body.light .newbest{color:#b45309}
     <div class="hint" style="margin-top:auto">
       <b>Points:</b> Correct +100 · Speed up to +100 · Streak up to +125<br>
       Hint halves the answer points · Wrong −25 · Skip 0<br>
+      🔘 Multiple choice: 75 points per answer, and the hint removes 2 wrong choices.<br>
       Every 5 in a row earns a ⏱ Time Boost (+10 seconds).<br>
       ⚡ Speed Run: 60 seconds, +3s for each right answer, −2s for each wrong one.<br>
       States you miss come back more often until you master them.<br>
@@ -298,6 +312,7 @@ body.light .newbest{color:#b45309}
     <div class="spacer"></div>
 
     <div class="typebox" id="typebox">
+      <div class="mcGrid" id="mcGrid"></div>
       <div class="suggest" id="suggest"></div>
       <div class="slabel" id="slabel"></div>
       <div class="typerow">
@@ -383,6 +398,10 @@ body.light .newbest{color:#b45309}
           <button class="mode" data-lmode="speed">⚡ Speed</button>
           <button class="mode" data-lmode="reverse">🔄 Reverse</button>
           <button class="mode" data-lmode="map">🗺️ Map</button>
+        </div>
+        <div class="ansStyle">
+          <button class="mode" data-lmc="0">⌨️ Type it</button>
+          <button class="mode" data-lmc="1">🔘 Multiple choice</button>
         </div>
       </div>
       <div class="panel" style="margin-top:12px">
@@ -1108,6 +1127,7 @@ function renderMenu(){
   document.getElementById("bestLine").textContent = "Best score: " + profile.best.toLocaleString() + (profile.bestSpeed ? " · Speed Run best: " + profile.bestSpeed : "");
   document.getElementById("menuPractice").hidden = !(profile.lastMissed && profile.lastMissed.length);
   document.querySelectorAll(".mode[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === profile.mode));
+  document.querySelectorAll("[data-mc]").forEach(b => b.classList.toggle("on", (b.dataset.mc === "1") === !!profile.mc));
   const banner = document.getElementById("chBanner");
   banner.hidden = !incoming;
   if(incoming){
@@ -1207,7 +1227,39 @@ function countUp(el, to, ms, sign){
 let qs = [], qi = 0, NQ = ROUND, score = 0, streak = 0, bestStreak = 0, correct = 0, hintsUsed = 0, fastest = 99;
 let missed = [], results = [], bd = {}, lastScore = 0;
 let modeNow = "classic", endless = false, reverse = false, mapMode = false, lives = 3, boosts = 0;
-let speed = false, clockLeft = 0, clockEnd = 0;
+let speed = false, clockLeft = 0, clockEnd = 0, mcMode = false;
+function anchorEl(){ return mcMode ? document.getElementById("mcGrid") : input; }
+function applyAnswerStyle(){
+  document.querySelector(".typerow").style.display = mcMode ? "none" : "flex";
+  document.getElementById("suggest").style.display = mcMode ? "none" : "flex";
+  document.getElementById("slabel").style.display = mcMode ? "none" : "block";
+  const g = document.getElementById("mcGrid");
+  g.style.display = mcMode ? "grid" : "none";
+  if(!mcMode) g.innerHTML = "";
+}
+function buildChoices(it){
+  const g = document.getElementById("mcGrid");
+  g.innerHTML = "";
+  const ans = answerOf(it), pool = reverse ? STATES : CAPS;
+  const opts = shuffle([ans].concat(shuffle(pool.filter(x => x !== ans)).slice(0, 3)));
+  opts.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.className = "mcBtn"; b.type = "button";
+    b.style.animationDelay = (i * 60) + "ms";
+    const k = document.createElement("small"); k.textContent = i + 1;
+    b.append(k, document.createTextNode(o));
+    b.dataset.v = o;
+    b.onclick = () => { if(!locked) answer(o); };
+    g.appendChild(b);
+  });
+}
+function markChoices(ans, picked){
+  document.querySelectorAll(".mcBtn").forEach(b => {
+    b.disabled = true;
+    if(b.dataset.v === ans) b.classList.add("right");
+    else if(picked !== null && b.dataset.v === picked) b.classList.add("wrong");
+  });
+}
 let qStart = 0, locked = true, lastSec = null, usedHint = false;
 let sugg = [], suggIdx = 0;
 const input = document.getElementById("typed");
@@ -1223,6 +1275,7 @@ function promptOf(it){ return reverse ? it[1] : it[0]; }
 function answerOf(it){ return reverse ? it[0] : it[1]; }
 
 function setControls(on){
+  document.querySelectorAll(".mcBtn:not(.gone)").forEach(b => { b.disabled = !on; });
   input.disabled = !on; submitBtn.disabled = !on; skipBtn.disabled = !on;
   hintBtn.disabled = !on || usedHint; boostBtn.disabled = !on || boosts <= 0 || speed;
 }
@@ -1290,6 +1343,7 @@ function handleEnter(){
 function startGame(list, ch, isMp){
   audioOn();
   mpGame = !!isMp;
+  mcMode = ch && typeof ch.mc === "boolean" ? ch.mc : !!profile.mc;
   renderMpBoard();
   gameToken++;
   const token = gameToken;
@@ -1321,6 +1375,7 @@ function startGame(list, ch, isMp){
   if(mapMode) Object.values(mapEls).forEach(el => el.setAttribute("class", "st"));
   if(mapMarker) mapMarker.style.display = "none";
   input.placeholder = reverse ? "Type the state…" : "Type the capital…";
+  applyAnswerStyle();
   buildSteps(); updateHud(); setFeed(""); setMascot("🧑‍🚀");
   document.getElementById("state").textContent = "";
   input.value = ""; input.className = ""; hintLine.textContent = ""; clearSuggest();
@@ -1365,7 +1420,7 @@ function nextQ(){
   clearSuggest();
   locked = false; setControls(true);
   updateHud(); setFeed("");
-  input.focus();
+  if(mcMode) buildChoices(it); else input.focus();
   qStart = performance.now(); lastSec = null;
   clockEnd = qStart + clockLeft;
   clearInterval(tickId);
@@ -1421,6 +1476,7 @@ function answer(typed){
   const it = qs[qi], ans = answerOf(it);
   const ok = typed !== null && isCorrect(typed, ans);
   setControls(false);
+  if(mcMode) markChoices(ans, typed);
   record(it[0], ok);
   const lp = rocketXY();
   const token = gameToken;
@@ -1432,7 +1488,7 @@ function answer(typed){
     fastest = Math.min(fastest, used);
     correct++; streak++; bestStreak = Math.max(bestStreak, streak);
     results[qi] = true;
-    const base = usedHint ? 50 : 100;
+    const base = mcMode ? (usedHint ? 40 : 75) : (usedHint ? 50 : 100);
     const spd = speed ? Math.max(0, Math.round((6 - used) * 10)) : Math.round(left * 5);
     const stk = streak >= 2 ? Math.min((streak - 1) * 25, 125) : 0;
     const pts = base + spd + stk;
@@ -1444,13 +1500,14 @@ function answer(typed){
     const thSpd = speed ? Math.max(0, Math.round((6 - used) * 2.5)) : Math.round(15 * left / TIME);
     let th = Math.min(100, thBase + thSpd);
     if(usedHint) th = Math.round(th / 2);
+    if(mcMode) th = Math.round(th * 0.8);
     alt += th;
     thrust = 0.6 + th / 100 * 0.9; boost = th / 100; wobble = 0;
     tierPop(th);
     input.value = ans; input.className = "right";
     flash();
     emit(lp.x, lp.y, 70, ["#6ee7ff", "#ffd27f", "#ffffff", "#34d399", "#a78bfa"], 10);
-    floatText("+" + pts, input);
+    floatText("+" + pts, anchorEl());
     setFeed("Yes! " + (mapMode ? it[0] : promptOf(it)) + " → " + ans + " · +" + base + " answer, +" + spd + " speed" + (stk ? ", +" + stk + " streak" : ""));
     setMascot(streak >= 3 ? "🤩" : "😎", "happy");
     beep(660, 0.12, "triangle", 0.15);
@@ -1470,7 +1527,7 @@ function answer(typed){
     missed.push(it);
     const pen = speed ? 0 : Math.min(25, score);
     score -= pen; bd.penalty += pen;
-    if(pen) floatText("-" + pen, input, "#f87171");
+    if(pen) floatText("-" + pen, anchorEl(), "#f87171");
     if(speed){ clockLeft = Math.max(0, clockLeft - SPEED_MISS * 1000); floatText("-" + SPEED_MISS + "s", document.getElementById("ringWrap"), "#f87171"); }
     input.className = "wrong";
     emit(lp.x, lp.y, 30, ["#f87171", "#ffb36b", "#ffffff"], 4);
@@ -1507,6 +1564,7 @@ function skip(){
   record(it[0], false);
   streak = 0; results[qi] = false; missed.push(it);
   setControls(false);
+  if(mcMode) markChoices(ans, null);
   if(mapMode) showMapFor(it[0], false);
   input.value = ans;
   setFeed("Skipped. " + (mapMode ? it[0] + "'s capital is " + ans : "Answer: " + ans));
@@ -1523,6 +1581,15 @@ function useHint(){
   if(locked || usedHint) return;
   usedHint = true; hintsUsed++;
   const it = qs[qi], ans = answerOf(it);
+  if(mcMode){
+    let n = 0;
+    shuffle(Array.from(document.querySelectorAll(".mcBtn"))).forEach(b => {
+      if(n < 2 && b.dataset.v !== ans){ b.classList.add("gone"); b.disabled = true; n++; }
+    });
+    hintBtn.disabled = true; hintBtn.textContent = "Hint used";
+    beep(520, 0.1, "triangle", 0.1);
+    return;
+  }
   const pattern = ans.split(" ").map(w => w[0] + "_".repeat(w.length - 1)).join("   ");
   hintLine.textContent = mapMode ? it[0] + " · " + pattern : pattern;
   hintBtn.disabled = true; hintBtn.textContent = "Hint used";
@@ -1773,6 +1840,10 @@ function renderRoom(){
     b.classList.toggle("on", b.dataset.lmode === mp.mode);
     b.disabled = !mp.host || (b.dataset.lmode === "map" && !HAS_MAP);
   });
+  document.querySelectorAll("[data-lmc]").forEach(b => {
+    b.classList.toggle("on", (b.dataset.lmc === "1") === !!mp.mc);
+    b.disabled = !mp.host;
+  });
   const list = document.getElementById("playersList");
   list.innerHTML = "";
   mp.players.forEach((p, i) => {
@@ -1809,7 +1880,7 @@ function createLobby(tries){
   const code = newCode();
   lobbyMsg("Creating lobby…");
   const peer = new Peer(PEER_PREFIX + code.toLowerCase(), peerOpts());
-  mp = { host: true, code, peer, conns: new Map(), players: [{ id: "host", name }], mode: profile.mode, scores: {}, myId: "host", rows: [] };
+  mp = { host: true, code, peer, conns: new Map(), players: [{ id: "host", name }], mode: profile.mode, mc: !!profile.mc, scores: {}, myId: "host", rows: [] };
   peer.on("open", () => { if(mp && mp.peer === peer){ lobbyMsg(""); showRoom(); } });
   peer.on("connection", conn => hostConn(conn));
   peer.on("disconnected", () => { try { if(!peer.destroyed) peer.reconnect(); } catch(e){} });
@@ -1849,7 +1920,7 @@ function hostConn(conn){
 function sendAll(msg){ if(!mp || !mp.conns) return; mp.conns.forEach(c => { try { if(c.open) c.send(msg); } catch(e){} }); }
 function broadcastLobby(){
   if(!mp || !mp.host) return;
-  sendAll({ t: "lobby", code: mp.code, mode: mp.mode, players: mp.players.map(p => ({ id: p.id, name: p.name })) });
+  sendAll({ t: "lobby", code: mp.code, mode: mp.mode, mc: !!mp.mc, players: mp.players.map(p => ({ id: p.id, name: p.name })) });
   renderRoom();
 }
 function boardRows(){
@@ -1863,9 +1934,9 @@ function hostStart(){
   const seed = Math.floor(Math.random() * 4294967295);
   mp.scores = {};
   mp.players.forEach(p => { mp.scores[p.id] = { name: p.name, score: 0, correct: 0, done: false }; });
-  sendAll({ t: "start", seed, mode: mp.mode });
+  sendAll({ t: "start", seed, mode: mp.mode, mc: !!mp.mc });
   broadcastBoard();
-  startGame(null, { s: seed, m: mp.mode, p: [] }, true);
+  startGame(null, { s: seed, m: mp.mode, p: [], mc: !!mp.mc }, true);
 }
 
 /* guest side */
@@ -1910,11 +1981,12 @@ function guestData(d){
   if(d.t === "lobby"){
     mp.players = Array.isArray(d.players) ? d.players.slice(0, MAX_PLAYERS).map(p => ({ id: String(p && p.id), name: cleanName(p && p.name) })) : [];
     if(MODES[d.mode]) mp.mode = d.mode;
+    mp.mc = !!d.mc;
     renderRoom();
   } else if(d.t === "start"){
     if(!MODES[d.mode]) return;
     mp.mode = d.mode; mp.rows = [];
-    startGame(null, { s: Number(d.seed) >>> 0, m: d.mode, p: [] }, true);
+    startGame(null, { s: Number(d.seed) >>> 0, m: d.mode, p: [], mc: !!d.mc }, true);
   } else if(d.t === "board"){
     mp.rows = Array.isArray(d.rows) ? d.rows.slice(0, MAX_PLAYERS).map(r => ({ id: String(r && r.id), name: cleanName(r && r.name), score: num(r && r.score), correct: num(r && r.correct), done: !!(r && r.done) })) : [];
     renderMpBoard();
@@ -1970,6 +2042,10 @@ document.getElementById("copyCode").onclick = () => {
   if(navigator.clipboard) navigator.clipboard.writeText(code).then(() => lobbyMsg("Code " + code + " copied!"), () => lobbyMsg("Your code is " + code));
   else lobbyMsg("Your code is " + code);
 };
+document.querySelectorAll("[data-lmc]").forEach(b => b.onclick = () => {
+  if(!mp || !mp.host) return;
+  mp.mc = b.dataset.lmc === "1"; broadcastLobby(); beep(700, 0.08, "triangle", 0.1);
+});
 document.querySelectorAll("[data-lmode]").forEach(b => b.onclick = () => {
   if(!mp || !mp.host || b.disabled) return;
   mp.mode = b.dataset.lmode; broadcastLobby(); beep(700, 0.08, "triangle", 0.1);
@@ -1992,6 +2068,14 @@ boostBtn.onclick = useBoost;
 skipBtn.onclick = skip;
 document.getElementById("shareBtn").onclick = shareChallenge;
 document.getElementById("nameIn").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); shareChallenge(); } });
+document.querySelectorAll("[data-mc]").forEach(b => b.onclick = () => {
+  audioOn(); profile.mc = b.dataset.mc === "1"; saveProfile(); renderMenu(); beep(700, 0.08, "triangle", 0.1);
+});
+document.addEventListener("keydown", e => {
+  if(!mcMode || locked || !document.getElementById("game").classList.contains("on")) return;
+  const n = parseInt(e.key, 10);
+  if(n >= 1 && n <= 4){ const b = document.querySelectorAll(".mcBtn")[n - 1]; if(b && !b.disabled) b.click(); }
+});
 document.querySelectorAll(".mode[data-mode]").forEach(b => b.onclick = () => {
   if(b.disabled) return;
   audioOn(); profile.mode = b.dataset.mode; saveProfile(); renderMenu(); beep(700, 0.08, "triangle", 0.1);

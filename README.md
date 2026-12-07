@@ -11,6 +11,7 @@ Type the capital of each state before the 20-second timer runs out. Every correc
 - **Four modes:** Classic (10 states), Endless (keep going until you lose 3 lives), Reverse (see the capital, type the state), and Map (a state glows on a US map and you name its capital).
 - **Thrust and altitude:** harder capitals and faster answers give more thrust (Tourist, Cadet, Astronaut, Deep Space, One in a Galaxy). The rocket flies up through the clouds, the edge of space, and orbit, then past the Moon, Mars, Jupiter, Saturn, Neptune, and beyond the galaxy.
 - **Speed Run:** start with a 60-second clock and answer as many capitals as you can. Each right answer adds 3 seconds and each wrong answer takes 2 away.
+- **Multiple choice:** switch from typing to picking 1 of 4 answers (click or press keys 1–4). Works in every mode and in friend lobbies. Answers are worth 75 points, and the hint removes two wrong choices.
 - **New places:** in Endless, every 10 correct answers takes you to a new destination: the Moon, Mars, Jupiter, Saturn, then Neptune.
 - **Play with friends:** create a lobby to get a 5-character code. Friends type the code to join from their own device, the host picks the mode and starts the game, and everyone plays the same states with a live leaderboard.
 - **Light and dark mode:** switch with the ☀️/🌙 button in the corner.
