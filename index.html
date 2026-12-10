@@ -106,6 +106,12 @@ body.ingame #themeBtn{display:none}
 #mapBox svg{display:block;width:100%;height:auto}
 .st{fill:rgba(167,139,250,.16);stroke:rgba(200,210,255,.3);stroke-width:1;transition:fill .3s}
 .st.hl{fill:#ffd27f;stroke:#fff;stroke-width:2}
+#mapLbl{display:none;pointer-events:none}
+#mapSvg.labels #mapLbl{display:inline}
+#mapLbl text{font-family:inherit;font-weight:800;fill:#fff;stroke:rgba(10,12,30,.85);stroke-width:3px;paint-order:stroke;text-anchor:middle;dominant-baseline:central}
+#mapLbl line{stroke:rgba(220,225,255,.7);stroke-width:1.2}
+body.light #mapLbl text{fill:#16163a;stroke:rgba(255,255,255,.9)}
+body.light #mapLbl line{stroke:rgba(40,60,130,.6)}
 .st.ok{fill:#34d399;stroke:#fff;stroke-width:2}
 .st.no{fill:#f87171;stroke:#fff;stroke-width:2}
 .mk{fill:none;stroke:#ffd27f;stroke-width:3;transform-box:fill-box;transform-origin:center;animation:mk 1.2s ease-out infinite}
@@ -1087,9 +1093,57 @@ function buildMap(){
     p.setAttribute("d", info.d); p.setAttribute("class", "st");
     svg.appendChild(p); mapEls[st] = p;
   });
+  mapLbl = document.createElementNS(SVGNS, "g");
+  mapLbl.id = "mapLbl";
   mapMarker = document.createElementNS(SVGNS, "circle");
   mapMarker.setAttribute("class", "mk"); mapMarker.setAttribute("r", "22");
   svg.appendChild(mapMarker);
+  svg.appendChild(mapLbl);
+}
+const ABBR = {"Alabama":"AL","Alaska":"AK","Arizona":"AZ","Arkansas":"AR","California":"CA","Colorado":"CO","Connecticut":"CT","Delaware":"DE","Florida":"FL","Georgia":"GA","Hawaii":"HI","Idaho":"ID","Illinois":"IL","Indiana":"IN","Iowa":"IA","Kansas":"KS","Kentucky":"KY","Louisiana":"LA","Maine":"ME","Maryland":"MD","Massachusetts":"MA","Michigan":"MI","Minnesota":"MN","Mississippi":"MS","Missouri":"MO","Montana":"MT","Nebraska":"NE","Nevada":"NV","New Hampshire":"NH","New Jersey":"NJ","New Mexico":"NM","New York":"NY","North Carolina":"NC","North Dakota":"ND","Ohio":"OH","Oklahoma":"OK","Oregon":"OR","Pennsylvania":"PA","Rhode Island":"RI","South Carolina":"SC","South Dakota":"SD","Tennessee":"TN","Texas":"TX","Utah":"UT","Vermont":"VT","Virginia":"VA","Washington":"WA","West Virginia":"WV","Wisconsin":"WI","Wyoming":"WY"};
+/* label spots for oddly shaped states, and callouts for tiny East Coast states */
+const LBL_AT = {"Florida":[790,520],"Michigan":[700,205],"Louisiana":[562,472],"Kentucky":[675,328],"Virginia":[815,304],"Maryland":[770,272],"Idaho":[240,170],"Oklahoma":[475,375],"Minnesota":[495,130],"West Virginia":[738,286],"Alaska":[140,525],"Hawaii":[320,580]};
+const CALLOUT = {"Vermont":[835,95],"New Hampshire":[905,120],"Massachusetts":[945,175],"Rhode Island":[945,210],"Connecticut":[945,240],"New Jersey":[945,275],"Delaware":[945,305],"Maryland":[945,335]};
+let mapLbl = null, labelsBuilt = false;
+function buildLabels(){
+  if(labelsBuilt || !mapLbl) return;
+  labelsBuilt = true;
+  const svg = document.getElementById("mapSvg");
+  const add = (tag, attrs) => { const e = document.createElementNS(SVGNS, tag); for(const k in attrs) e.setAttribute(k, attrs[k]); mapLbl.appendChild(e); return e; };
+  Object.keys(mapEls).forEach(st => {
+    const info = US_MAP.s[st];
+    if(CALLOUT[st]){
+      const [x, y] = CALLOUT[st];
+      add("line", { x1: info.c[0], y1: info.c[1], x2: x - 14, y2: y });
+      add("text", { x, y, "font-size": 15 }).textContent = ABBR[st];
+      return;
+    }
+    const bb = mapEls[st].getBBox();
+    const [x, y] = LBL_AT[st] || info.c;
+    const t = add("text", { x, y, "font-size": 16 });
+    t.textContent = st;
+    const fit = (len) => { let fs = 16; t.setAttribute("font-size", fs); while(fs > 12 && t.getComputedTextLength() > len * 0.88){ fs -= 1; t.setAttribute("font-size", fs); } return t.getComputedTextLength() <= len * 0.92; };
+    if(fit(bb.width)) return;
+    if(st.indexOf(" ") > 0){
+      /* long two-word names go on two lines */
+      const parts = st.split(" "); t.textContent = "";
+      t.setAttribute("font-size", 13);
+      parts.forEach((w, i) => { const sp = document.createElementNS(SVGNS, "tspan"); sp.setAttribute("x", x); sp.setAttribute("dy", i === 0 ? "-0.55em" : "1.1em"); sp.textContent = w; t.appendChild(sp); });
+      return;
+    }
+    if(bb.height > bb.width * 1.3){
+      /* tall, thin states: write the name sideways */
+      t.setAttribute("transform", "rotate(-90 " + x + " " + y + ")");
+      fit(Math.min(bb.height, 95));
+      return;
+    }
+    t.textContent = ABBR[st]; t.setAttribute("font-size", 14);
+  });
+}
+function setMapLabels(on){
+  const svg = document.getElementById("mapSvg");
+  svg.classList.toggle("labels", !!on);
+  if(on) buildLabels();
 }
 function showMapFor(st, result){
   Object.values(mapEls).forEach(el => el.setAttribute("class", "st"));
@@ -1372,6 +1426,7 @@ function startGame(list, ch, isMp){
   document.getElementById("qLabel").textContent = mapMode ? "What's the capital of the glowing state?" : reverse ? "Which state has the capital" : "What is the capital of";
   document.getElementById("state").hidden = mapMode;
   document.getElementById("mapBox").hidden = !mapMode;
+  if(mapMode) setMapLabels(mcMode);
   if(mapMode) Object.values(mapEls).forEach(el => el.setAttribute("class", "st"));
   if(mapMarker) mapMarker.style.display = "none";
   input.placeholder = reverse ? "Type the state…" : "Type the capital…";
